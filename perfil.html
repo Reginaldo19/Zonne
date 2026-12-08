@@ -5,37 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Zonne - Perfil</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        /* ============================================================
+           DESIGN TOKENS - PALETA SUAVE AZUL & BRANCO
+           ============================================================ */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         :root {
-            --bg: #0b0b12;
-            --bg-elevated: #12121c;
-            --bg-hover: #16162a;
-            --border: #1e1e2e;
-            --border-hover: #2a2a40;
-            --text: #f0f0f5;
-            --text-secondary: #a0a0b8;
-            --text-muted: #6a6a80;
-            --accent: #6c63ff;
-            --accent-glow: rgba(108, 99, 255, 0.15);
-            --red: #ff2e5b;
-            --red-glow: rgba(255, 46, 91, 0.4);
-            --radius: 16px;
-            --font: 'Inter', system-ui, sans-serif;
+            /* Superfícies & Fundos */
+            --bg-page: #f4f8fc;
+            --bg-surface: #ffffff;
+            --bg-subtle: #eaf2fb;
+            --bg-hover: #e1ecf9;
+            --bg-glass: rgba(255, 255, 255, 0.86);
+
+            /* Bordas & Sombras */
+            --border: #dce8f5;
+            --border-strong: #c4daf0;
+            --shadow-xs: 0 2px 6px rgba(15, 42, 74, 0.03);
+            --shadow-sm: 0 4px 16px rgba(29, 114, 232, 0.06);
+            --shadow-md: 0 10px 30px rgba(15, 42, 74, 0.09);
+            --shadow-lg: 0 20px 48px rgba(15, 42, 74, 0.14);
+
+            /* Tipografia */
+            --text-primary: #0f2942;
+            --text-secondary: #526b84;
+            --text-muted: #8aa0b8;
+
+            /* Destaques em Azul Suave & Vibrante */
+            --accent: #2575fc;
+            --accent-hover: #1b63e0;
+            --accent-soft: #e6f0ff;
+            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #1d63dc 100%);
+            --story-gradient: linear-gradient(135deg, #60a5fa, #2563eb, #0ea5e9);
+
+            /* Estados */
+            --danger: #e11d48;
+            --danger-soft: #ffe4e6;
+            --danger-glow: rgba(225, 29, 72, 0.25);
+
+            /* Estrutura */
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --font: 'Inter', system-ui, -apple-system, sans-serif;
         }
 
         body {
             font-family: var(--font);
-            background: var(--bg);
-            color: var(--text);
+            background-color: var(--bg-page);
+            background-image: radial-gradient(circle at 50% 0%, #e4effb 0%, var(--bg-page) 60%);
+            color: var(--text-primary);
             min-height: 100vh;
-            padding-bottom: 80px;
+            padding-bottom: 88px;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -55,25 +83,32 @@
         }
 
         .toast {
-            background: rgba(18, 18, 28, 0.95);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 30px;
             padding: 12px 20px;
-            color: var(--text);
-            font-size: 14px;
+            color: var(--text-primary);
+            font-size: 13.5px;
             font-weight: 600;
             display: flex;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            box-shadow: var(--shadow-md);
             animation: slideDown 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
             pointer-events: auto;
         }
 
-        .toast.error { border-color: rgba(255, 71, 87, 0.3); color: #ff4757; }
-        .toast.success { border-color: rgba(108, 99, 255, 0.3); color: var(--accent); }
+        .toast.error {
+            border-color: #fecdd3;
+            background: #fff1f2;
+            color: var(--danger);
+        }
+
+        .toast.success {
+            border-color: #bfdbfe;
+            background: #eff6ff;
+            color: var(--accent);
+        }
 
         @keyframes slideDown {
             from { transform: translateY(-20px); opacity: 0; }
@@ -86,13 +121,13 @@
         .post-options-menu {
             display: none;
             position: fixed;
-            background: var(--bg-elevated);
+            background: var(--bg-surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: var(--radius-md);
             padding: 6px;
             z-index: 2000;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-            min-width: 180px;
+            box-shadow: var(--shadow-md);
+            min-width: 190px;
             animation: fadeIn 0.15s ease;
         }
 
@@ -108,98 +143,162 @@
             align-items: center;
             gap: 10px;
             width: 100%;
-            padding: 12px 16px;
+            padding: 11px 14px;
             background: none;
             border: none;
-            color: var(--text);
+            color: var(--text-primary);
             font-family: var(--font);
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 600;
             cursor: pointer;
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             transition: background 0.15s;
             text-align: left;
         }
 
-        .post-options-menu button:hover { background: rgba(255, 255, 255, 0.05); }
-        .post-options-menu button.danger { color: #ff4757; }
-        .post-options-menu button.danger:hover { background: rgba(255, 71, 87, 0.1); }
+        .post-options-menu button:hover { background: var(--bg-subtle); }
+        .post-options-menu button.danger { color: var(--danger); }
+        .post-options-menu button.danger:hover { background: var(--danger-soft); }
         .post-options-menu button i { font-size: 14px; width: 16px; text-align: center; }
 
         /* ============================================================
-           MODAL DE CONFIRMAÇÃO
+           MODAIS (Confirmação & Edição de Bio)
            ============================================================ */
-        .confirm-modal {
+        .modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.7);
+            background: rgba(15, 41, 66, 0.35);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             z-index: 3000;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            padding: 20px;
         }
 
-        .confirm-modal.active { display: flex; }
+        .modal-backdrop.active { display: flex; }
 
-        .confirm-box {
-            background: var(--bg-elevated);
-            border-radius: 24px;
-            padding: 24px;
-            max-width: 340px;
+        .modal-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            max-width: 360px;
             width: 100%;
             text-align: center;
-            animation: slideUp 0.25s ease;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         @keyframes slideUp {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+            from { transform: scale(0.94) translateY(10px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
         }
 
-        .confirm-box .ico {
+        .modal-box .ico {
             width: 56px;
             height: 56px;
             border-radius: 50%;
-            background: rgba(255, 71, 87, 0.1);
+            background: var(--danger-soft);
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 16px;
         }
 
-        .confirm-box .ico i { font-size: 24px; color: #ff4757; }
-        .confirm-box h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-        .confirm-box p { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.5; }
-        .confirm-box .actions { display: flex; gap: 10px; }
+        .modal-box .ico.blue {
+            background: var(--accent-soft);
+        }
 
-        .confirm-box .actions button {
+        .modal-box .ico i { font-size: 22px; color: var(--danger); }
+        .modal-box .ico.blue i { color: var(--accent); }
+
+        .modal-box h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .modal-box p {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .bio-textarea {
+            width: 100%;
+            min-height: 96px;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border);
+            background: var(--bg-page);
+            color: var(--text-primary);
+            font-family: var(--font);
+            font-size: 14px;
+            line-height: 1.5;
+            resize: none;
+            margin-bottom: 18px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .bio-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--bg-surface);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .modal-box .actions { display: flex; gap: 10px; }
+
+        .modal-box .actions button {
             flex: 1;
             padding: 12px;
             border: none;
-            border-radius: 12px;
+            border-radius: var(--radius-sm);
             font-family: var(--font);
-            font-weight: 700;
+            font-weight: 600;
             font-size: 14px;
             cursor: pointer;
             transition: all 0.15s;
         }
 
-        .confirm-box .actions .cancel { background: rgba(255, 255, 255, 0.06); color: var(--text); }
-        .confirm-box .actions .cancel:hover { background: rgba(255, 255, 255, 0.1); }
-        .confirm-box .actions .confirm { background: #ff4757; color: #fff; box-shadow: 0 4px 16px var(--red-glow); }
-        .confirm-box .actions .confirm:hover { background: #e63946; }
+        .modal-box .actions .cancel {
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+        }
+
+        .modal-box .actions .cancel:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .modal-box .actions .confirm {
+            background: var(--danger);
+            color: #fff;
+            box-shadow: 0 4px 14px var(--danger-glow);
+        }
+
+        .modal-box .actions .confirm:hover { background: #be123c; }
+
+        .modal-box .actions .save {
+            background: var(--accent-gradient);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(37, 117, 252, 0.25);
+        }
+
+        .modal-box .actions .save:hover { opacity: 0.94; }
 
         /* ============================================================
            SKELETON LOADING
            ============================================================ */
         .skeleton {
-            background: linear-gradient(90deg, #1a1a2a 25%, #24243a 50%, #1a1a2a 75%);
+            background: linear-gradient(90deg, #e7eff8 25%, #f3f7fc 50%, #e7eff8 75%);
             background-size: 200% 100%;
             animation: shimmer 1.5s infinite;
-            border-radius: 6px;
+            border-radius: 8px;
         }
 
         @keyframes shimmer {
@@ -207,17 +306,34 @@
             100% { background-position: -200% 0; }
         }
 
-        .skeleton-header { padding: 20px 16px 16px; border-bottom: 1px solid var(--border); }
-        .skeleton-header .sk-top { display: flex; justify-content: space-between; margin-bottom: 16px; }
-        .skeleton-header .sk-avatar { width: 88px; height: 88px; border-radius: 50%; }
-        .skeleton-header .sk-btn { width: 100px; height: 36px; border-radius: 20px; }
-        .skeleton-header .sk-line { height: 16px; width: 60%; margin-bottom: 8px; }
-        .skeleton-header .sk-line.short { width: 40%; height: 14px; }
+        .skeleton-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-xs);
+        }
 
-        .skeleton-post { padding: 16px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; }
-        .skeleton-post .sk-post-avatar { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
+        .skeleton-card .sk-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .skeleton-card .sk-avatar { width: 84px; height: 84px; border-radius: 50%; }
+        .skeleton-card .sk-btn { width: 110px; height: 38px; border-radius: 30px; }
+        .skeleton-card .sk-line { height: 15px; width: 55%; margin-bottom: 10px; }
+        .skeleton-card .sk-line.short { width: 35%; height: 13px; }
+
+        .skeleton-post {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .skeleton-post .sk-post-avatar { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; }
         .skeleton-post .sk-post-content { flex: 1; }
-        .skeleton-post .sk-post-line { height: 14px; margin-bottom: 10px; }
+        .skeleton-post .sk-post-line { height: 13px; margin-bottom: 10px; }
 
         /* ============================================================
            TOP BAR
@@ -228,76 +344,156 @@
             left: 0;
             right: 0;
             z-index: 100;
-            height: 60px;
+            height: 62px;
             padding: 0 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgba(11, 11, 18, 0.85);
-            backdrop-filter: blur(24px);
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
         }
 
-        .top-bar .left { display: flex; align-items: center; gap: 16px; }
+        .top-bar-inner {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .top-bar .left { display: flex; align-items: center; gap: 14px; }
 
         .top-bar .back-btn {
-            background: none;
-            border: none;
-            color: var(--text);
-            font-size: 18px;
+            background: var(--bg-subtle);
+            border: 1px solid transparent;
+            color: var(--text-primary);
+            font-size: 15px;
             cursor: pointer;
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: all 0.18s ease;
         }
 
-        .top-bar .title { font-size: 16px; font-weight: 800; }
-        .top-bar .title .posts-count { font-size: 13px; color: var(--text-secondary); font-weight: 500; margin-left: 6px; }
+        .top-bar .back-btn:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .top-bar .title {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-bar .title .posts-count {
+            font-size: 12px;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
         .top-bar .actions { display: flex; gap: 8px; }
 
         .top-bar .actions .icon-btn {
-            background: none;
+            background: var(--bg-subtle);
             border: none;
-            color: var(--text);
-            font-size: 16px;
+            color: var(--text-primary);
+            font-size: 15px;
             cursor: pointer;
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
+            transition: all 0.18s ease;
+        }
+
+        .top-bar .actions .icon-btn:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
         }
 
         .top-bar .actions .icon-btn .badge {
             position: absolute;
-            top: 4px;
-            right: 4px;
-            background: var(--red);
+            top: 2px;
+            right: 2px;
+            background: var(--danger);
             color: #fff;
-            font-size: 8px;
+            font-size: 9px;
             font-weight: 700;
-            min-width: 14px;
-            height: 14px;
+            min-width: 16px;
+            height: 16px;
             border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0 3px;
-            border: 2px solid var(--bg);
+            padding: 0 4px;
+            border: 2px solid var(--bg-surface);
         }
 
         /* ============================================================
-           CONTAINER & PROFILE INFO
+           CONTAINER & PROFILE HEADER CARD
            ============================================================ */
-        .container { max-width: 600px; margin: 0 auto; padding-top: 60px; }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 76px 12px 20px;
+        }
 
-        .profile-info { padding: 20px 16px 16px; border-bottom: 1px solid var(--border); }
-        .profile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+        .profile-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 14px;
+        }
+
+        /* Faixa decorativa suave no topo do cartão do perfil */
+        .profile-banner {
+            height: 76px;
+            background: linear-gradient(120deg, #dbeafe 0%, #eff6ff 50%, #e0f2fe 100%);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .profile-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(37, 117, 252, 0.12) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        .profile-info {
+            padding: 0 20px 20px;
+            position: relative;
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: -44px;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 2;
+        }
 
         .avatar-large {
             width: 88px;
@@ -305,20 +501,33 @@
             border-radius: 50%;
             overflow: hidden;
             position: relative;
-            background: var(--bg-elevated);
-            border: 3px solid var(--bg);
+            background: var(--bg-surface);
+            border: 4px solid var(--bg-surface);
+            box-shadow: var(--shadow-sm);
             flex-shrink: 0;
+            cursor: pointer;
         }
 
         .avatar-large.has-story {
             padding: 3px;
             border: none;
-            background: linear-gradient(135deg, #6c63ff, #9b4dff, #ff6b9d);
+            background: var(--story-gradient);
         }
 
-        .avatar-large.has-story.seen { background: #3a3a4a; }
-        .avatar-large.has-story img, .avatar-large.has-story .fallback { border-radius: 50%; border: 3px solid var(--bg); }
-        .avatar-large img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .avatar-large.has-story.seen { background: #cbd5e1; }
+
+        .avatar-large.has-story img,
+        .avatar-large.has-story .fallback {
+            border-radius: 50%;
+            border: 3px solid var(--bg-surface);
+        }
+
+        .avatar-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
 
         .avatar-large .fallback {
             width: 100%;
@@ -326,112 +535,419 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 34px;
+            font-size: 32px;
             font-weight: 800;
             color: #fff;
             border-radius: 50%;
         }
 
-        .profile-actions { display: flex; gap: 8px; flex-shrink: 0; }
+        .profile-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+            padding-bottom: 4px;
+        }
 
         .profile-actions button {
             padding: 9px 18px;
             border-radius: 30px;
-            border: 1px solid var(--border);
-            background: var(--bg-elevated);
-            color: var(--text);
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--text-primary);
             font-family: var(--font);
-            font-weight: 700;
+            font-weight: 600;
             font-size: 13.5px;
             cursor: pointer;
+            transition: all 0.18s ease;
+            box-shadow: var(--shadow-xs);
         }
 
-        .profile-actions .btn-follow { background: var(--text); color: var(--bg); border-color: var(--text); }
-        .profile-actions .btn-follow.following { background: transparent; color: var(--text); border-color: var(--border); }
-
-        .profile-name { font-size: 20px; font-weight: 800; margin-bottom: 2px; }
-        .profile-username { font-size: 14px; color: var(--text-secondary); margin-bottom: 12px; }
-        .profile-bio { font-size: 14.5px; line-height: 1.55; color: var(--text); white-space: pre-wrap; margin-bottom: 12px; }
-
-        .edit-bio-btn {
-            background: none;
-            border: none;
+        .profile-actions button:hover {
+            background: var(--bg-subtle);
+            border-color: var(--accent);
             color: var(--accent);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
+        }
+
+        .profile-actions .btn-follow {
+            background: var(--accent-gradient);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(37, 117, 252, 0.25);
+        }
+
+        .profile-actions .btn-follow:hover {
+            opacity: 0.92;
+            color: #fff;
+        }
+
+        .profile-actions .btn-follow.following {
+            background: var(--bg-subtle);
+            color: var(--accent);
+            border-color: var(--border-strong);
+            box-shadow: none;
+        }
+
+        .profile-name {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 19px;
+            height: 19px;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .verified-badge svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .post-header .verified-badge {
+            width: 15px;
+            height: 15px;
+        }
+
+        .profile-username {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
             margin-bottom: 12px;
         }
 
-        .profile-stats { display: flex; gap: 18px; font-size: 14px; color: var(--text-secondary); }
-        .profile-stats strong { color: var(--text); }
+        .profile-bio {
+            font-size: 14.5px;
+            line-height: 1.55;
+            color: var(--text-primary);
+            white-space: pre-wrap;
+            margin-bottom: 10px;
+        }
+
+        .edit-bio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-soft);
+            border: none;
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-family: var(--font);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 14px;
+            transition: background 0.15s;
+        }
+
+        .edit-bio-btn:hover { background: #d5e6ff; }
+
+        .profile-stats {
+            display: flex;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-pill {
+            flex: 1;
+            background: var(--bg-page);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            text-align: center;
+        }
+
+        .stat-pill strong {
+            display: block;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .stat-pill span {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
 
         /* ============================================================
-           TABS
+           TABS (Pílulas suaves)
            ============================================================ */
-        .tabs-container {
+        .tabs-wrapper {
             position: sticky;
-            top: 60px;
+            top: 62px;
             z-index: 50;
-            background: rgba(11, 11, 18, 0.92);
-            backdrop-filter: blur(24px);
-            border-bottom: 1px solid var(--border);
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 8px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-xs);
             display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 4px;
             overflow-x: auto;
             scrollbar-width: none;
         }
 
+        .tabs-container::-webkit-scrollbar { display: none; }
+
         .tab {
             flex: 1;
-            padding: 14px 20px;
-            background: none;
+            padding: 9px 12px;
+            background: transparent;
             border: none;
+            border-radius: var(--radius-sm);
             color: var(--text-secondary);
             font-family: var(--font);
-            font-weight: 700;
-            font-size: 13.5px;
+            font-weight: 600;
+            font-size: 13px;
             cursor: pointer;
-            position: relative;
+            white-space: nowrap;
+            transition: all 0.18s ease;
         }
 
-        .tab.active { color: var(--text); }
+        .tab:hover {
+            color: var(--accent);
+            background: var(--bg-subtle);
+        }
 
-        .tab.active::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60%;
-            max-width: 80px;
-            height: 3px;
-            background: var(--accent);
-            border-radius: 3px 3px 0 0;
+        .tab.active {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(37, 117, 252, 0.25);
         }
 
         /* ============================================================
-           POSTS (Timeline)
+           BARRA DE ORGANIZAÇÃO (Ordenação + Modo Lista/Grade)
            ============================================================ */
-        .posts-list { padding: 0; }
+        .posts-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            gap: 8px;
+        }
+
+        .sort-pills {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .sort-pills::-webkit-scrollbar { display: none; }
+
+        .sort-pill {
+            background: var(--bg-page);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-family: var(--font);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .sort-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .sort-pill.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .layout-toggle {
+            display: flex;
+            background: var(--bg-page);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2px;
+            flex-shrink: 0;
+        }
+
+        .layout-btn {
+            width: 30px;
+            height: 26px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: all 0.15s ease;
+        }
+
+        .layout-btn.active {
+            background: var(--bg-surface);
+            color: var(--accent);
+            box-shadow: var(--shadow-xs);
+        }
+
+        /* ============================================================
+           POSTS (Timeline & Modo Grade)
+           ============================================================ */
+        .posts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .posts-list.grid-view {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .posts-list.grid-view .post-card {
+            flex-direction: column;
+            padding: 12px;
+            gap: 8px;
+        }
+
+        .posts-list.grid-view .post-avatar,
+        .posts-list.grid-view .post-header .username,
+        .posts-list.grid-view .post-header .dot-sep {
+            display: none;
+        }
+
+        .posts-list.grid-view .post-media img,
+        .posts-list.grid-view .post-media video {
+            height: 160px;
+            max-height: 160px;
+        }
+
+        .posts-list.grid-view .post-text {
+            font-size: 13.5px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .posts-list.grid-view .post-actions {
+            gap: 4px;
+            justify-content: space-between;
+        }
+
+        .posts-list.grid-view .post-actions .action {
+            padding: 4px 6px;
+            font-size: 12px;
+        }
+
+        .edited-tag {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs-container::-webkit-scrollbar { display: none; }
+
+        .tab {
+            flex: 1;
+            padding: 10px 14px;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-family: var(--font);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.18s ease;
+        }
+
+        .tab:hover {
+            color: var(--accent);
+            background: var(--bg-subtle);
+        }
+
+        .tab.active {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(37, 117, 252, 0.25);
+        }
+
+        /* ============================================================
+           POSTS (Timeline em Cards Limpos)
+           ============================================================ */
+        .posts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
         .post-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
             padding: 16px;
-            border-bottom: 1px solid var(--border);
             display: flex;
             gap: 12px;
             position: relative;
+            box-shadow: var(--shadow-xs);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .post-card:hover {
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-sm);
         }
 
         .post-card .post-avatar {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             overflow: hidden;
             flex-shrink: 0;
-            background: var(--bg-elevated);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            cursor: pointer;
         }
 
-        .post-card .post-avatar img, .post-card .post-avatar .fallback { width: 100%; height: 100%; object-fit: cover; }
+        .post-card .post-avatar img,
+        .post-card .post-avatar .fallback {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
         .post-card .post-avatar .fallback {
             display: flex;
@@ -444,14 +960,13 @@
 
         .post-card .post-body { flex: 1; min-width: 0; }
 
-        /* MUDANÇA: Header com Nome de Usuário restaurado */
         .post-card .post-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             font-size: 13px;
             color: var(--text-secondary);
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .post-card .post-header .header-info {
@@ -463,11 +978,12 @@
 
         .post-card .post-header .name {
             font-weight: 700;
-            color: var(--text);
+            color: var(--text-primary);
             cursor: pointer;
         }
 
         .post-card .post-header .name:hover {
+            color: var(--accent);
             text-decoration: underline;
         }
 
@@ -487,45 +1003,50 @@
             background: none;
             border: none;
             color: var(--text-muted);
-            font-size: 16px;
+            font-size: 15px;
             cursor: pointer;
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: -4px;
+            transition: all 0.15s;
         }
 
-        .post-card .post-header .post-options-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--text); }
+        .post-card .post-header .post-options-btn:hover {
+            background: var(--bg-subtle);
+            color: var(--accent);
+        }
 
         .post-card .post-text {
             font-size: 14.5px;
             line-height: 1.55;
-            color: var(--text);
+            color: var(--text-primary);
             white-space: pre-wrap;
             margin-bottom: 10px;
+            cursor: pointer;
         }
 
         /* ============================================================
-           CARROSSEL
+           CARROSSEL & MÍDIA
            ============================================================ */
         .post-card .post-media {
             margin-top: 8px;
             margin-bottom: 10px;
-            border-radius: 16px;
+            border-radius: var(--radius-md);
             overflow: hidden;
             border: 1px solid var(--border);
             position: relative;
-            background: #000;
+            background: var(--bg-subtle);
+            cursor: pointer;
         }
 
         .post-card .post-media img,
         .post-card .post-media video {
             width: 100%;
             height: auto;
-            max-height: 500px;
+            max-height: 480px;
             object-fit: cover;
             display: block;
         }
@@ -549,20 +1070,23 @@
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #fff;
-            font-size: 13px;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-size: 12px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 4;
             opacity: 0;
+            box-shadow: var(--shadow-sm);
+            transition: opacity 0.2s, transform 0.15s;
         }
 
         .media-carousel:hover .carousel-nav { opacity: 1; }
+        .media-carousel .carousel-nav:hover { background: #fff; color: var(--accent); }
         .media-carousel .carousel-nav.prev { left: 10px; }
         .media-carousel .carousel-nav.next { right: 10px; }
 
@@ -575,7 +1099,7 @@
             gap: 6px;
             z-index: 4;
             padding: 5px 10px;
-            background: rgba(0, 0, 0, 0.35);
+            background: rgba(15, 41, 66, 0.45);
             backdrop-filter: blur(8px);
             border-radius: 30px;
         }
@@ -584,8 +1108,9 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.55);
             cursor: pointer;
+            transition: all 0.2s;
         }
 
         .media-carousel .c-dot.active { background: #fff; width: 18px; border-radius: 4px; }
@@ -594,7 +1119,7 @@
             position: absolute;
             top: 12px;
             right: 12px;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(15, 41, 66, 0.6);
             backdrop-filter: blur(8px);
             color: #fff;
             font-size: 11.5px;
@@ -604,16 +1129,16 @@
             z-index: 4;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
         }
 
         /* ============================================================
            ÁUDIO PLAYER
            ============================================================ */
         .audio-mini-player {
-            background: var(--bg-elevated);
+            background: var(--bg-page);
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: var(--radius-md);
             padding: 12px 16px 12px 12px;
             display: flex;
             align-items: center;
@@ -626,7 +1151,7 @@
             width: 42px;
             height: 42px;
             border-radius: 50%;
-            background: var(--accent);
+            background: var(--accent-gradient);
             border: none;
             color: #fff;
             cursor: pointer;
@@ -634,25 +1159,32 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 15px;
-            padding-left: 3px;
+            font-size: 14px;
+            padding-left: 2px;
+            box-shadow: 0 3px 10px rgba(37, 117, 252, 0.25);
         }
 
         .audio-mini-player .am-info { flex: 1; display: flex; flex-direction: column; gap: 6px; }
 
         .audio-mini-player .am-bar {
-            height: 4px;
-            background: rgba(255, 255, 255, 0.1);
+            height: 5px;
+            background: var(--border);
             border-radius: 4px;
             overflow: hidden;
             cursor: pointer;
         }
 
-        .audio-mini-player .am-bar-fill { height: 100%; background: var(--accent); width: 0%; }
+        .audio-mini-player .am-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            border-radius: 4px;
+        }
 
         .audio-mini-player .am-time {
             font-size: 11.5px;
             color: var(--text-secondary);
+            font-weight: 500;
             display: flex;
             justify-content: space-between;
         }
@@ -664,17 +1196,18 @@
             width: 46px;
             height: 46px;
             border-radius: 50%;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #fff;
-            font-size: 16px;
+            border: 1px solid var(--border);
+            color: var(--accent);
+            font-size: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             z-index: 5;
-            padding-left: 3px;
+            padding-left: 2px;
+            box-shadow: var(--shadow-md);
         }
 
         /* ============================================================
@@ -683,33 +1216,75 @@
         .post-card .post-actions {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 10px;
             margin-top: 8px;
-            margin-left: -6px;
+            padding-top: 8px;
+            border-top: 1px solid var(--bg-subtle);
         }
 
         .post-card .post-actions .action {
             display: flex;
             align-items: center;
-            gap: 5px;
-            background: none;
+            gap: 6px;
+            background: transparent;
             border: none;
             color: var(--text-secondary);
             font-family: var(--font);
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            padding: 6px 8px;
+            padding: 6px 10px;
             border-radius: 20px;
+            transition: all 0.15s ease;
         }
 
-        .post-card .post-actions .action.like-btn.liked { color: #ff4757; }
+        .post-card .post-actions .action:hover {
+            background: var(--bg-subtle);
+            color: var(--accent);
+        }
+
+        .post-card .post-actions .action.like-btn.liked {
+            color: var(--danger);
+            background: var(--danger-soft);
+        }
 
         /* ============================================================
            EMPTY & BOTTOM NAV
            ============================================================ */
-        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
-        .empty-state i { font-size: 40px; margin-bottom: 14px; opacity: 0.3; }
+        .empty-state {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            padding: 56px 20px;
+            color: var(--text-secondary);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .empty-state .empty-ico {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin: 0 auto 14px;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .empty-state p {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+        }
 
         .bottom-nav {
             position: fixed;
@@ -717,48 +1292,60 @@
             left: 0;
             right: 0;
             z-index: 100;
-            background: rgba(11, 11, 18, 0.95);
+            background: var(--bg-glass);
             backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-top: 1px solid var(--border);
             display: flex;
             justify-content: space-around;
-            padding: 4px 0 env(safe-area-inset-bottom, 8px) 0;
+            padding: 6px 0 env(safe-area-inset-bottom, 8px) 0;
+            box-shadow: 0 -4px 20px rgba(15, 42, 74, 0.04);
         }
 
         .bottom-nav .nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1px;
+            gap: 2px;
             background: none;
             border: none;
-            color: var(--text-secondary);
-            font-size: 20px;
+            color: var(--text-muted);
+            font-size: 19px;
             cursor: pointer;
             padding: 4px 14px;
+            transition: color 0.15s;
         }
 
-        .bottom-nav .nav-item.active { color: var(--accent); }
-        .bottom-nav .nav-item span { font-size: 9px; }
+        .bottom-nav .nav-item:hover,
+        .bottom-nav .nav-item.active {
+            color: var(--accent);
+        }
+
+        .bottom-nav .nav-item span {
+            font-size: 10px;
+            font-weight: 600;
+        }
 
         .bottom-nav .nav-item .nav-icon .plus-circle {
-            background: linear-gradient(135deg, var(--accent), #9b4dff);
+            background: var(--accent-gradient);
             border-radius: 50%;
             width: 44px;
             height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 18px;
             color: #fff;
-            margin-top: -14px;
+            margin-top: -16px;
+            box-shadow: 0 6px 16px rgba(37, 117, 252, 0.35);
+            border: 3px solid var(--bg-surface);
         }
 
         @media (max-width: 600px) {
-            .avatar-large { width: 78px; height: 78px; }
+            .avatar-large { width: 80px; height: 80px; }
             .profile-actions button { padding: 8px 14px; font-size: 13px; }
             .post-card { padding: 14px; gap: 10px; }
-            .post-card .post-avatar { width: 36px; height: 36px; }
+            .post-card .post-avatar { width: 38px; height: 38px; }
             .media-carousel .carousel-nav { opacity: 1; }
         }
     </style>
@@ -770,17 +1357,34 @@
 
     <!-- MENU DE OPÇÕES -->
     <div class="post-options-menu" id="postOptionsMenu">
+        <button onclick="openEditPostModal()">
+            <i class="fas fa-pen" style="color: var(--accent);"></i> Editar publicação
+        </button>
         <button class="danger" onclick="confirmDeletePost()">
             <i class="fas fa-trash-alt"></i> Excluir publicação
         </button>
     </div>
 
+    <!-- MODAL DE EDIÇÃO DE PUBLICAÇÃO -->
+    <div class="modal-backdrop" id="editPostModal">
+        <div class="modal-box">
+            <div class="ico blue"><i class="fas fa-pen-to-square"></i></div>
+            <h3>Editar publicação</h3>
+            <p>Altere o texto da sua publicação abaixo.</p>
+            <textarea id="editPostInput" class="bio-textarea" maxlength="1000" placeholder="Escreva o conteúdo da publicação..."></textarea>
+            <div class="actions">
+                <button class="cancel" onclick="closeEditPostModal()">Cancelar</button>
+                <button class="save" id="savePostBtn" onclick="executeEditPost()">Salvar alterações</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL DE EXCLUSÃO -->
-    <div class="confirm-modal" id="deleteConfirmModal">
-        <div class="confirm-box">
+    <div class="modal-backdrop" id="deleteConfirmModal">
+        <div class="modal-box">
             <div class="ico"><i class="fas fa-trash-alt"></i></div>
             <h3>Excluir publicação?</h3>
-            <p>Essa ação não pode ser desfeita. O post e todas as suas curtidas serão apagados.</p>
+            <p>Essa ação não pode ser desfeita. O post e todas as suas curtidas serão apagados permanentemente.</p>
             <div class="actions">
                 <button class="cancel" onclick="closeDeleteModal()">Cancelar</button>
                 <button class="confirm" onclick="executeDeletePost()">Excluir</button>
@@ -788,22 +1392,40 @@
         </div>
     </div>
 
-    <header class="top-bar">
-        <div class="left">
-            <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button>
-            <div class="title" id="topTitle">Perfil</div>
+    <!-- MODAL DE EDIÇÃO DE BIO (Substitui prompt nativo) -->
+    <div class="modal-backdrop" id="editBioModal">
+        <div class="modal-box">
+            <div class="ico blue"><i class="fas fa-pen"></i></div>
+            <h3>Editar bio</h3>
+            <p>Conte um pouco sobre você para os seus seguidores.</p>
+            <textarea id="bioInput" class="bio-textarea" maxlength="160" placeholder="Escreva sua bio aqui..."></textarea>
+            <div class="actions">
+                <button class="cancel" onclick="closeBioModal()">Cancelar</button>
+                <button class="save" onclick="saveBioModal()">Salvar</button>
+            </div>
         </div>
-        <div class="actions">
-            <button class="icon-btn" onclick="openDefinicao()"><i class="fas fa-cog"></i></button>
-            <button class="icon-btn" onclick="openNotifications()">
-                <i class="fas fa-bell"></i>
-                <span class="badge" id="notifBadge" style="display:none;">0</span>
-            </button>
+    </div>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="left">
+                <button class="back-btn" onclick="goBack()" aria-label="Voltar"><i class="fas fa-arrow-left"></i></button>
+                <div class="title" id="topTitle">Perfil</div>
+            </div>
+            <div class="actions">
+                <button class="icon-btn" onclick="openDefinicao()" aria-label="Configurações"><i class="fas fa-cog"></i></button>
+                <button class="icon-btn" onclick="openNotifications()" aria-label="Notificações">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notifBadge" style="display:none;">0</span>
+                </button>
+            </div>
         </div>
     </header>
 
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="container" id="profileContainer">
-        <div class="skeleton-header">
+        <div class="skeleton-card">
             <div class="sk-top">
                 <div class="skeleton sk-avatar"></div>
                 <div class="skeleton sk-btn"></div>
@@ -820,6 +1442,7 @@
         </div>
     </main>
 
+    <!-- NAVEGAÇÃO INFERIOR -->
     <nav class="bottom-nav">
         <button class="nav-item" onclick="goToFeed()">
             <div class="nav-icon"><i class="fas fa-home"></i></div><span>Início</span>
@@ -861,23 +1484,45 @@
             let isLive = false;
             let liveId = null;
             let userLikedPostIds = new Set();
+            let selectedPostId = null;
             let postToDeleteId = null;
+            let currentSort = 'recent';
+            let currentLayout = 'list';
             const audioPlayers = {};
 
             const container = document.getElementById('profileContainer');
 
+            /* ============================================================
+               UTILITÁRIOS
+               ============================================================ */
             function showToast(message, type = 'success') {
-                const container = document.getElementById('toastContainer');
+                const toastContainer = document.getElementById('toastContainer');
+                if (!toastContainer) return;
                 const toast = document.createElement('div');
                 toast.className = `toast ${type}`;
-                toast.innerHTML = `<i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i> ${message}`;
-                container.appendChild(toast);
+                toast.innerHTML = `<i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i> ${escapeHtml(message)}`;
+                toastContainer.appendChild(toast);
                 setTimeout(() => {
                     toast.style.opacity = '0';
                     toast.style.transform = 'translateY(-10px)';
                     toast.style.transition = 'all 0.3s';
                     setTimeout(() => toast.remove(), 300);
                 }, 3000);
+            }
+            window.showToast = showToast;
+
+            function getVerifiedBadgeHtml(profile) {
+                if (!profile) return '';
+                const val = String(profile.is_verified || '').trim().toLowerCase();
+                const isVerified = profile.is_verified === true || val === 'true' || val === 'sim' || val === '1';
+                if (!isVerified) return '';
+                const badgeColor = escapeHtml(profile.verified_color || '#2575fc');
+                return `
+                    <span class="verified-badge" title="Conta verificada" style="color:${badgeColor};">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
+                        </svg>
+                    </span>`;
             }
 
             function formatNumber(n) {
@@ -924,33 +1569,40 @@
                 return div.innerHTML;
             }
 
+            /* ============================================================
+               AUTENTICAÇÃO & CARREGAMENTO DE DADOS
+               ============================================================ */
             async function checkAuth() {
-                const { data, error } = await supabase.auth.getSession();
-                if (error || !data.session) {
-                    window.location.href = 'index.html';
-                    return;
+                try {
+                    const { data, error } = await supabase.auth.getSession();
+                    if (error || !data.session) {
+                        window.location.href = 'index.html';
+                        return;
+                    }
+                    currentUser = data.session.user;
+
+                    const params = new URLSearchParams(window.location.search);
+                    const userId = params.get('id');
+
+                    if (userId) {
+                        profileUserId = userId;
+                        isOwnProfile = userId === currentUser.id;
+                    } else {
+                        profileUserId = currentUser.id;
+                        isOwnProfile = true;
+                    }
+
+                    await loadProfileData();
+                } catch (err) {
+                    console.error('Erro na autenticação:', err);
                 }
-                currentUser = data.session.user;
-
-                const params = new URLSearchParams(window.location.search);
-                const userId = params.get('id');
-
-                if (userId) {
-                    profileUserId = userId;
-                    isOwnProfile = userId === currentUser.id;
-                } else {
-                    profileUserId = currentUser.id;
-                    isOwnProfile = true;
-                }
-
-                await loadProfileData();
             }
 
             async function loadProfileData() {
                 try {
                     const [profileRes, postsRes, storiesRes, livesRes, notifRes, likesRes] = await Promise.all([
                         supabase.from('profiles').select('*').eq('id', profileUserId).single(),
-                        supabase.from('posts').select(`*, profiles:user_id (id, full_name, username, avatar_url, avatar_color)`)
+                        supabase.from('posts').select(`*, profiles:user_id (id, full_name, username, avatar_url, avatar_color, is_verified, verified_color)`)
                             .eq('user_id', profileUserId).order('created_at', { ascending: false }).limit(100),
                         supabase.from('stories').select('id').eq('user_id', profileUserId)
                             .gte('created_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()),
@@ -960,7 +1612,12 @@
                     ]);
 
                     if (profileRes.error || !profileRes.data) {
-                        container.innerHTML = `<div class="empty-state"><i class="fas fa-user-slash"></i><h3>Perfil não encontrado</h3></div>`;
+                        container.innerHTML = `
+                            <div class="empty-state">
+                                <div class="empty-ico"><i class="fas fa-user-slash"></i></div>
+                                <h3>Perfil não encontrado</h3>
+                                <p>Este usuário pode não existir ou foi removido.</p>
+                            </div>`;
                         return;
                     }
 
@@ -1002,29 +1659,71 @@
 
                 } catch (error) {
                     console.error('Erro:', error);
-                    container.innerHTML = `<div class="empty-state"><h3>Erro ao carregar</h3></div>`;
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-ico"><i class="fas fa-wifi"></i></div>
+                            <h3>Erro ao carregar perfil</h3>
+                            <p>Verifique sua conexão e tente novamente.</p>
+                        </div>`;
                 }
+            }
+
+            /* ============================================================
+               FILTROS, ORDENAÇÃO & RENDERIZAÇÃO
+               ============================================================ */
+            function applyFiltersAndSort() {
+                let list = [...allPosts];
+
+                if (currentFilter === 'image') {
+                    list = list.filter(p => {
+                        if (p.media_type === 'image' || p.media_type === 'audio') return true;
+                        return Array.isArray(p.media_urls) && p.media_urls.length > 0;
+                    });
+                } else if (currentFilter === 'video') {
+                    list = list.filter(p => p.media_type === 'video');
+                } else if (currentFilter === 'audio') {
+                    list = list.filter(p => p.media_type === 'audio' || p.audio_url);
+                } else if (currentFilter === 'text') {
+                    list = list.filter(p => !p.media_url && !p.audio_url);
+                }
+
+                if (currentSort === 'oldest') {
+                    list.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+                } else if (currentSort === 'likes') {
+                    list.sort((a, b) => (b.likes_count || 0) - (a.likes_count || 0));
+                } else {
+                    list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                }
+
+                filteredPosts = list;
             }
 
             function filterPosts(filter) {
                 currentFilter = filter;
-                if (filter === 'all') {
-                    filteredPosts = allPosts;
-                } else if (filter === 'image') {
-                    filteredPosts = allPosts.filter(p => {
-                        if (p.media_type === 'image' || p.media_type === 'audio') return true;
-                        return Array.isArray(p.media_urls) && p.media_urls.length > 0;
-                    });
-                } else if (filter === 'video') {
-                    filteredPosts = allPosts.filter(p => p.media_type === 'video');
-                } else if (filter === 'audio') {
-                    filteredPosts = allPosts.filter(p => p.media_type === 'audio' || p.audio_url);
-                } else if (filter === 'text') {
-                    filteredPosts = allPosts.filter(p => !p.media_url && !p.audio_url);
-                }
+                applyFiltersAndSort();
                 renderPosts();
                 updateTabs();
             }
+
+            window.sortPosts = function(sortType) {
+                currentSort = sortType;
+                applyFiltersAndSort();
+                renderPosts();
+                document.querySelectorAll('.sort-pill').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.sort === currentSort);
+                });
+            };
+
+            window.setPostLayout = function(layout) {
+                currentLayout = layout;
+                const listEl = document.getElementById('postsList');
+                if (listEl) {
+                    listEl.classList.toggle('grid-view', currentLayout === 'grid');
+                }
+                document.querySelectorAll('.layout-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.layout === currentLayout);
+                });
+            };
 
             function updateTabs() {
                 document.querySelectorAll('.tab').forEach(t => {
@@ -1036,7 +1735,7 @@
                 if (!profileData) return;
 
                 const avatarUrl = profileData.avatar_url;
-                const color = profileData.avatar_color || '#6c63ff';
+                const color = profileData.avatar_color || '#2575fc';
                 const initial = (profileData.full_name || 'U')[0].toUpperCase();
                 const fullName = profileData.full_name || 'Usuário';
                 const username = formatUsername(profileData, isOwnProfile ? currentUser.email : null);
@@ -1044,11 +1743,12 @@
                 const followers = formatNumber(profileData.followers_count || 0);
                 const following = formatNumber(profileData.following_count || 0);
                 const postsCount = formatNumber(allPosts.length);
+                const verifiedBadge = getVerifiedBadgeHtml(profileData);
 
-                document.getElementById('topTitle').innerHTML = `${escapeHtml(fullName)} <span class="posts-count">${postsCount} posts</span>`;
+                document.getElementById('topTitle').innerHTML = `${escapeHtml(fullName)} ${verifiedBadge} <span class="posts-count">${postsCount} posts</span>`;
 
                 let actionsHtml = isOwnProfile 
-                    ? `<button onclick="editProfile()">Editar perfil</button>`
+                    ? `<button onclick="editProfile()"><i class="fas fa-sliders-h" style="margin-right:6px;"></i>Editar perfil</button>`
                     : `<button class="btn-follow ${isFollowing ? 'following' : ''}" onclick="toggleFollow()">${isFollowing ? 'Seguindo' : 'Seguir'}</button>`;
 
                 let avatarClass = 'avatar-large';
@@ -1058,33 +1758,65 @@
                 }
 
                 container.innerHTML = `
-                    <div class="profile-info">
-                        <div class="profile-top">
-                            <div class="${avatarClass}" onclick="${hasActiveStory && !isLive ? `openStory('${profileUserId}')` : ''}">
-                                ${avatarUrl ? `<img src="${avatarUrl}" alt="Avatar">` : `<div class="fallback" style="background:${color};">${initial}</div>`}
+                    <div class="profile-card">
+                        <div class="profile-banner"></div>
+                        <div class="profile-info">
+                            <div class="profile-top">
+                                <div class="${avatarClass}" onclick="${hasActiveStory && !isLive ? `openStory('${profileUserId}')` : ''}">
+                                    ${avatarUrl ? `<img src="${avatarUrl}" alt="Avatar">` : `<div class="fallback" style="background:${color};">${initial}</div>`}
+                                </div>
+                                <div class="profile-actions">${actionsHtml}</div>
                             </div>
-                            <div class="profile-actions">${actionsHtml}</div>
-                        </div>
-                        <div class="profile-name">${escapeHtml(fullName)}</div>
-                        <div class="profile-username">@${escapeHtml(username)}</div>
-                        ${bio ? `<div class="profile-bio">${escapeHtml(bio)}</div>` : ''}
-                        ${isOwnProfile ? `<button class="edit-bio-btn" onclick="editBio()">${bio ? 'Editar bio' : '+ Adicionar bio'}</button>` : ''}
-                        <div class="profile-stats">
-                            <span><strong>${postsCount}</strong> publicações</span>
-                            <span><strong>${followers}</strong> seguidores</span>
-                            <span><strong>${following}</strong> seguindo</span>
+                            <div class="profile-name">${escapeHtml(fullName)} ${verifiedBadge}</div>
+                            <div class="profile-username">@${escapeHtml(username)}</div>
+                            ${bio ? `<div class="profile-bio">${escapeHtml(bio)}</div>` : ''}
+                            ${isOwnProfile ? `<button class="edit-bio-btn" onclick="openBioModal()"><i class="fas fa-pen"></i> ${bio ? 'Editar bio' : 'Adicionar bio'}</button>` : ''}
+                            <div class="profile-stats">
+                                <div class="stat-pill">
+                                    <strong>${postsCount}</strong>
+                                    <span>Publicações</span>
+                                </div>
+                                <div class="stat-pill">
+                                    <strong>${followers}</strong>
+                                    <span>Seguidores</span>
+                                </div>
+                                <div class="stat-pill">
+                                    <strong>${following}</strong>
+                                    <span>Seguindo</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="tabs-container">
-                        <button class="tab ${currentFilter === 'all' ? 'active' : ''}" data-filter="all" onclick="filterPosts('all')">Todos</button>
-                        <button class="tab ${currentFilter === 'image' ? 'active' : ''}" data-filter="image" onclick="filterPosts('image')">Fotos</button>
-                        <button class="tab ${currentFilter === 'video' ? 'active' : ''}" data-filter="video" onclick="filterPosts('video')">Vídeos</button>
-                        <button class="tab ${currentFilter === 'audio' ? 'active' : ''}" data-filter="audio" onclick="filterPosts('audio')">Áudios</button>
-                        <button class="tab ${currentFilter === 'text' ? 'active' : ''}" data-filter="text" onclick="filterPosts('text')">Textos</button>
+
+                    <div class="tabs-wrapper">
+                        <div class="tabs-container">
+                            <button class="tab ${currentFilter === 'all' ? 'active' : ''}" data-filter="all" onclick="filterPosts('all')">Todos</button>
+                            <button class="tab ${currentFilter === 'image' ? 'active' : ''}" data-filter="image" onclick="filterPosts('image')">Fotos</button>
+                            <button class="tab ${currentFilter === 'video' ? 'active' : ''}" data-filter="video" onclick="filterPosts('video')">Vídeos</button>
+                            <button class="tab ${currentFilter === 'audio' ? 'active' : ''}" data-filter="audio" onclick="filterPosts('audio')">Áudios</button>
+                            <button class="tab ${currentFilter === 'text' ? 'active' : ''}" data-filter="text" onclick="filterPosts('text')">Textos</button>
+                        </div>
+                        <div class="posts-toolbar">
+                            <div class="sort-pills">
+                                <button class="sort-pill ${currentSort === 'recent' ? 'active' : ''}" data-sort="recent" onclick="sortPosts('recent')">Mais recentes</button>
+                                <button class="sort-pill ${currentSort === 'likes' ? 'active' : ''}" data-sort="likes" onclick="sortPosts('likes')">Mais curtidos</button>
+                                <button class="sort-pill ${currentSort === 'oldest' ? 'active' : ''}" data-sort="oldest" onclick="sortPosts('oldest')">Mais antigos</button>
+                            </div>
+                            <div class="layout-toggle">
+                                <button class="layout-btn ${currentLayout === 'list' ? 'active' : ''}" data-layout="list" onclick="setPostLayout('list')" title="Visualização em lista">
+                                    <i class="fas fa-bars"></i>
+                                </button>
+                                <button class="layout-btn ${currentLayout === 'grid' ? 'active' : ''}" data-layout="grid" onclick="setPostLayout('grid')" title="Visualização em grade">
+                                    <i class="fas fa-th-large"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="posts-list" id="postsList"></div>
+
+                    <div class="posts-list ${currentLayout === 'grid' ? 'grid-view' : ''}" id="postsList"></div>
                 `;
 
+                applyFiltersAndSort();
                 renderPosts();
                 document.title = `${fullName} (@${username}) · Zonne`;
             }
@@ -1094,7 +1826,12 @@
                 if (!list) return;
 
                 if (filteredPosts.length === 0) {
-                    list.innerHTML = `<div class="empty-state"><i class="fas fa-newspaper"></i><h3>Nenhuma publicação</h3></div>`;
+                    list.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-ico"><i class="fas fa-feather-alt"></i></div>
+                            <h3>Nenhuma publicação encontrada</h3>
+                            <p>Ainda não há conteúdo nesta categoria.</p>
+                        </div>`;
                     return;
                 }
 
@@ -1115,7 +1852,6 @@
                 const mediaUrls = Array.isArray(post.media_urls) ? post.media_urls : [];
                 const hasCarousel = mediaUrls.length > 1;
                 const displayUrl = hasCarousel ? mediaUrls[0] : mediaUrl;
-                const isImage = mediaType === 'image' || displayUrl;
 
                 const likes = post.likes_count || 0;
                 const comments = post.comments_count || 0;
@@ -1124,10 +1860,11 @@
                 const isLiked = userLikedPostIds.has(post.id);
 
                 const avatarUrl = profileData.avatar_url;
-                const color = profileData.avatar_color || '#6c63ff';
+                const color = profileData.avatar_color || '#2575fc';
                 const initial = (profileData.full_name || 'U')[0].toUpperCase();
                 const fullName = profileData.full_name || 'Usuário';
                 const username = formatUsername(profileData, isOwnProfile ? currentUser.email : null);
+                const verifiedBadge = getVerifiedBadgeHtml(profileData);
 
                 let mediaHtml = '';
 
@@ -1144,7 +1881,7 @@
                             <button class="audio-overlay-play" data-audio="${audioUrl}" onclick="event.stopPropagation(); toggleAudioOverlay(this)">
                                 <i class="fas fa-play"></i>
                             </button>
-                            <div class="audio-overlay-progress" style="display:none; position:absolute; bottom:0; left:0; width:100%; height:3px; background:rgba(0,0,0,0.5);">
+                            <div class="audio-overlay-progress" style="display:none; position:absolute; bottom:0; left:0; width:100%; height:4px; background:rgba(255,255,255,0.4);">
                                 <div style="height:100%; background:var(--accent); width:0%;"></div>
                             </div>
                         </div>
@@ -1185,12 +1922,11 @@
                 }
 
                 const optionsBtn = isOwnProfile ? `
-                    <button class="post-options-btn" onclick="event.stopPropagation(); openPostOptions(event, '${post.id}')">
+                    <button class="post-options-btn" onclick="event.stopPropagation(); openPostOptions(event, '${post.id}')" aria-label="Opções">
                         <i class="fas fa-ellipsis-h"></i>
                     </button>
                 ` : '';
 
-                // NOME DE USUÁRIO E @USERNAME RESTAURADOS AQUI
                 return `
                     <div class="post-card" data-post-id="${post.id}">
                         <div class="post-avatar" onclick="goToPost('${post.id}')">
@@ -1200,10 +1936,12 @@
                             <div class="post-header">
                                 <div class="header-info">
                                     <span class="name" onclick="event.stopPropagation(); goToMyProfile()">${escapeHtml(fullName)}</span>
+                                    ${verifiedBadge}
                                     <span class="dot-sep"></span>
                                     <span class="username">@${escapeHtml(username)}</span>
                                     <span class="dot-sep"></span>
                                     <span>${timeAgo}</span>
+                                    ${post.updated_at && post.updated_at !== post.created_at ? `<span class="edited-tag">(editado)</span>` : ''}
                                 </div>
                                 ${optionsBtn}
                             </div>
@@ -1218,19 +1956,19 @@
                                     <i class="far fa-comment"></i>
                                     <span>${formatNumber(comments)}</span>
                                 </button>
-                                <button class="action" onclick="event.stopPropagation();">
+                                <button class="action" onclick="event.stopPropagation(); showToast('Link copiado!', 'success')">
                                     <i class="fas fa-share-alt"></i>
                                 </button>
-                                ${views > 0 ? `<button class="action" style="cursor:default;"><i class="fas fa-eye"></i><span>${formatNumber(views)}</span></button>` : ''}
+                                ${views > 0 ? `<button class="action" style="cursor:default; margin-left:auto;"><i class="fas fa-eye"></i><span>${formatNumber(views)}</span></button>` : ''}
                             </div>
                         </div>
                     </div>
                 `;
             }
 
-            // ============================================================
-            // LÓGICA DO CARROSSEL
-            // ============================================================
+            /* ============================================================
+               CARROSSEL DE IMAGENS
+               ============================================================ */
             function initPostCarousels() {
                 document.querySelectorAll('.media-carousel').forEach(carousel => {
                     if (carousel.dataset.bound) return;
@@ -1293,9 +2031,115 @@
                 counter.innerHTML = `<i class="fas fa-images"></i> ${index + 1}/${total}`;
             };
 
-            // ============================================================
-            // SISTEMA DE ÁUDIO
-            // ============================================================
+            /* ============================================================
+               EDITAR & EXCLUIR PUBLICAÇÃO (Via Modais Dedicados)
+               ============================================================ */
+            window.openPostOptions = function(e, postId) {
+                e.stopPropagation();
+                selectedPostId = postId;
+                postToDeleteId = postId;
+                const menu = document.getElementById('postOptionsMenu');
+                const rect = e.currentTarget.getBoundingClientRect();
+                menu.style.top = (rect.bottom + 8) + 'px';
+                menu.style.left = Math.max(12, rect.right - 190) + 'px';
+                menu.classList.add('active');
+            };
+
+            window.openEditPostModal = function() {
+                document.getElementById('postOptionsMenu').classList.remove('active');
+                if (!selectedPostId) return;
+                const post = allPosts.find(p => p.id === selectedPostId);
+                if (!post) return;
+
+                const input = document.getElementById('editPostInput');
+                input.value = post.content || '';
+                document.getElementById('editPostModal').classList.add('active');
+                setTimeout(() => input.focus(), 100);
+            };
+
+            window.closeEditPostModal = function() {
+                document.getElementById('editPostModal').classList.remove('active');
+                selectedPostId = null;
+            };
+
+            window.executeEditPost = async function() {
+                if (!selectedPostId) return;
+                const newContent = document.getElementById('editPostInput').value.trim();
+                const saveBtn = document.getElementById('savePostBtn');
+                const originalText = saveBtn.textContent;
+
+                saveBtn.disabled = true;
+                saveBtn.textContent = 'Salvando...';
+
+                try {
+                    const updatedAt = new Date().toISOString();
+                    const { error } = await supabase
+                        .from('posts')
+                        .update({ content: newContent })
+                        .eq('id', selectedPostId)
+                        .eq('user_id', currentUser.id);
+
+                    if (error) throw error;
+
+                    const post = allPosts.find(p => p.id === selectedPostId);
+                    if (post) {
+                        post.content = newContent;
+                        post.updated_at = updatedAt;
+                    }
+
+                    applyFiltersAndSort();
+                    renderPosts();
+                    closeEditPostModal();
+                } catch (error) {
+                    console.error('Erro ao editar publicação:', error);
+                    saveBtn.textContent = 'Tentar novamente';
+                } finally {
+                    saveBtn.disabled = false;
+                    if (saveBtn.textContent === 'Salvando...') {
+                        saveBtn.textContent = originalText;
+                    }
+                }
+            };
+
+            window.confirmDeletePost = function() {
+                document.getElementById('postOptionsMenu').classList.remove('active');
+                postToDeleteId = selectedPostId;
+                document.getElementById('deleteConfirmModal').classList.add('active');
+            };
+
+            window.closeDeleteModal = function() {
+                document.getElementById('deleteConfirmModal').classList.remove('active');
+                selectedPostId = null;
+                postToDeleteId = null;
+            };
+
+            window.executeDeletePost = async function() {
+                const targetId = postToDeleteId || selectedPostId;
+                if (!targetId) return;
+                try {
+                    const post = allPosts.find(p => p.id === targetId);
+                    if (post && post.media_url && post.media_url.includes('/posts/')) {
+                        const fileName = post.media_url.split('/').pop();
+                        await supabase.storage.from('posts').remove([fileName]);
+                    }
+                    if (post && post.audio_url && post.audio_url.includes('/posts/')) {
+                        const fileName = post.audio_url.split('/').pop();
+                        await supabase.storage.from('posts').remove([fileName]);
+                    }
+
+                    const { error } = await supabase.from('posts').delete().eq('id', targetId).eq('user_id', currentUser.id);
+                    if (error) throw error;
+
+                    allPosts = allPosts.filter(p => p.id !== targetId);
+                    filteredPosts = filteredPosts.filter(p => p.id !== targetId);
+                    renderProfile();
+                    
+                    closeDeleteModal();
+                } catch (error) {
+                    console.error(error);
+                }
+            };
+
             window.toggleAudioPlayer = function(btn) {
                 const player = btn.closest('.audio-mini-player');
                 if (!player) return;
@@ -1395,9 +2239,9 @@
                 }
             };
 
-            // ============================================================
-            // LIKE (Sistema de Trava)
-            // ============================================================
+            /* ============================================================
+               CURTIR PUBLICAÇÃO
+               ============================================================ */
             let isLiking = false;
             
             window.toggleLike = async function(btn, postId) {
@@ -1433,67 +2277,16 @@
                 }
             };
 
-            // ============================================================
-            // EXCLUIR POST
-            // ============================================================
-            window.openPostOptions = function(e, postId) {
-                e.stopPropagation();
-                postToDeleteId = postId;
-                const menu = document.getElementById('postOptionsMenu');
-                const rect = e.currentTarget.getBoundingClientRect();
-                menu.style.top = (rect.bottom + 8) + 'px';
-                menu.style.left = (rect.right - 180) + 'px';
-                menu.classList.add('active');
-            };
-
-            window.confirmDeletePost = function() {
-                document.getElementById('postOptionsMenu').classList.remove('active');
-                document.getElementById('deleteConfirmModal').classList.add('active');
-            };
-
-            window.closeDeleteModal = function() {
-                document.getElementById('deleteConfirmModal').classList.remove('active');
-                postToDeleteId = null;
-            };
-
-            window.executeDeletePost = async function() {
-                if (!postToDeleteId) return;
-                try {
-                    const post = allPosts.find(p => p.id === postToDeleteId);
-                    if (post && post.media_url && post.media_url.includes('/posts/')) {
-                        const fileName = post.media_url.split('/').pop();
-                        await supabase.storage.from('posts').remove([fileName]);
-                    }
-                    if (post && post.audio_url && post.audio_url.includes('/posts/')) {
-                        const fileName = post.audio_url.split('/').pop();
-                        await supabase.storage.from('posts').remove([fileName]);
-                    }
-
-                    const { error } = await supabase.from('posts').delete().eq('id', postToDeleteId).eq('user_id', currentUser.id);
-                    if (error) throw error;
-
-                    allPosts = allPosts.filter(p => p.id !== postToDeleteId);
-                    filteredPosts = filteredPosts.filter(p => p.id !== postToDeleteId);
-                    renderProfile();
-                    
-                    closeDeleteModal();
-                    showToast('Publicação excluída com sucesso', 'success');
-                } catch (error) {
-                    console.error(error);
-                    showToast('Erro ao excluir publicação', 'error');
-                }
-            };
-
             document.addEventListener('click', (e) => {
                 const menu = document.getElementById('postOptionsMenu');
-                if (!menu.contains(e.target) && !e.target.closest('.post-options-btn')) {
+                if (menu && !menu.contains(e.target) && !e.target.closest('.post-options-btn')) {
                     menu.classList.remove('active');
                 }
             });
 
-            // ============================================================
-            // AÇÕES RESTANTES
-            // ============================================================
+            /* ============================================================
+               SEGUIR, BIO & COR DO SELO VERIFICADO
+               ============================================================ */
             window.toggleFollow = async function() {
                 if (!currentUser || isOwnProfile) return;
                 const btn = document.querySelector('.btn-follow');
@@ -1509,24 +2302,37 @@
                         btn.classList.add('following');
                         btn.textContent = 'Seguindo';
                     }
-                } catch (e) {}
+                } catch (e) {
+                    console.error(e);
+                }
+            };
+
+            window.openBioModal = function() {
+                const input = document.getElementById('bioInput');
+                input.value = profileData.bio || '';
+                document.getElementById('editBioModal').classList.add('active');
+                setTimeout(() => input.focus(), 100);
+            };
+
+            window.closeBioModal = function() {
+                document.getElementById('editBioModal').classList.remove('active');
+            };
+
+            window.saveBioModal = async function() {
+                const newBio = document.getElementById('bioInput').value.trim();
+                try {
+                    const { error } = await supabase.from('profiles').update({ bio: newBio }).eq('id', currentUser.id);
+                    if (error) throw error;
+                    profileData.bio = newBio;
+                    renderProfile();
+                    closeBioModal();
+                } catch (error) {
+                    console.error('Erro ao atualizar bio:', error);
+                }
             };
 
             window.editProfile = () => window.location.href = 'definicao.html';
             window.openStory = (u) => window.location.href = 'feed.html?story=' + u;
-            window.editBio = function() {
-                const newBio = prompt('Digite sua nova bio:', profileData.bio || '');
-                if (newBio !== null && newBio.trim() !== profileData.bio) updateBio(newBio.trim());
-            };
-            async function updateBio(newBio) {
-                try {
-                    await supabase.from('profiles').update({ bio: newBio }).eq('id', currentUser.id);
-                    profileData.bio = newBio;
-                    renderProfile();
-                    showToast('Bio atualizada', 'success');
-                } catch (error) { showToast('Erro ao atualizar bio', 'error'); }
-            }
-
             window.goBack = () => window.history.back();
             window.goToFeed = () => window.location.href = 'feed.html';
             window.goToExplore = () => window.location.href = 'feed.html?tab=explore';

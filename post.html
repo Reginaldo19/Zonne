@@ -2504,6 +2504,10 @@
                 opacity: 1;
             }
         }
+
+        .verified-name { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+        .verified-badge { display: inline-flex; width: 16px; height: 16px; flex: 0 0 16px; align-items: center; justify-content: center; color: var(--verified-color, #3157e8); vertical-align: middle; }
+        .verified-badge svg { display: block; width: 100%; height: 100%; }
     </style>
 </head>
 <body>
@@ -2753,6 +2757,25 @@
                 return div.innerHTML;
             }
 
+            // Selo de verificação do perfil (Supabase).
+            function isVerifiedProfile(profile) {
+                if (!profile) return false;
+                const value = profile.is_verified ?? profile.verified ?? profile.isVerified;
+                return value === true || value === 1 || String(value).toLowerCase() === 'true' || String(value) === '1';
+            }
+
+            function getVerifiedBadgeHtml(profile) {
+                if (!isVerifiedProfile(profile)) return '';
+                const color = /^#[0-9a-f]{3,8}$/i.test(String(profile.verified_color || ''))
+                    ? profile.verified_color : '#3157e8';
+                return `<span class="verified-badge" title="Conta verificada" aria-label="Conta verificada" style="--verified-color:${color}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" d="M12 1.8l2.55 1.52 2.96-.18 1.35 2.64 2.64 1.35-.18 2.96L22.8 12l-1.48 2.55.18 2.96-2.64 1.35-1.35 2.64-2.96-.18L12 22.8l-2.55-1.48-2.96.18-1.35-2.64-2.64-1.35.18-2.96L1.2 12l1.48-2.55-.18-2.96 2.64-1.35 1.35-2.64 2.96.18L12 1.8z"/>
+                        <path d="m7.7 12.1 2.8 2.8 5.9-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>`;
+            }
+
             // ============================================================
             // NOTIFICAÇÃO DE MENSAGENS
             // ============================================================
@@ -2893,7 +2916,7 @@
                         .from('posts')
                         .select(`
                             *,
-                            profiles:user_id (id, full_name, username, avatar_url, avatar_color)
+                            profiles:user_id (id, full_name, username, avatar_url, avatar_color, is_verified, verified_color)
                         `)
                         .eq('id', postId)
                         .single();
@@ -3074,7 +3097,7 @@
                                 `<div class="fallback" style="background:${avatarColor};">${initial}</div>`}
                             </div>
                             <div class="user-info">
-                                <div class="name" onclick="openUserCard('${profile.id}')">${profile.full_name || 'Usuário'}</div>
+                                <div class="name verified-name" onclick="openUserCard('${profile.id}')">${profile.full_name || 'Usuário'}${getVerifiedBadgeHtml(profile)}</div>
                                 <div class="username" onclick="openUserCard('${profile.id}')">@${profile.username || 'usuario'}</div>
                             </div>
                             <span class="time">${timeAgo}</span>
@@ -4056,7 +4079,7 @@
                     .from('comments')
                     .select(`
                         *,
-                        profiles:user_id (id, full_name, username, avatar_url, avatar_color)
+                        profiles:user_id (id, full_name, username, avatar_url, avatar_color, is_verified, verified_color)
                     `)
                     .eq('post_id', postData.id)
                     .order('created_at', { ascending: true })
@@ -4101,7 +4124,7 @@
                             </div>
                             <div class="comment-body">
                                 <div class="comment-header">
-                                    <span class="name" onclick="openUserCard('${p.id}')">${p.full_name || 'Usuário'}</span>
+                                    <span class="name verified-name" onclick="openUserCard('${p.id}')">${p.full_name || 'Usuário'}${getVerifiedBadgeHtml(p)}</span>
                                     <span class="time">· ${getTimeAgo(c.created_at)}</span>
                                 </div>
                                 ${c.content ? `<div class="text">${escapeHtml(c.content)}</div>` : ''}
@@ -4183,7 +4206,7 @@
                 } else {
                     supabase
                         .from('posts')
-                        .select(`*, profiles:user_id (id, full_name, username, avatar_url, avatar_color)`)
+                        .select(`*, profiles:user_id (id, full_name, username, avatar_url, avatar_color, is_verified, verified_color)`)
                         .eq('media_type', 'video')
                         .neq('user_id', currentUser.id)
                         .order('created_at', { ascending: false })
@@ -4247,7 +4270,7 @@
                                 ${avatarUrl ? `<img src="${avatarUrl}" alt="Avatar">` :
                                 `<div class="fallback" style="background:${avatarColor};">${initial}</div>`}
                             </div>
-                            <span class="reels-name">${profile.full_name || 'Usuário'}</span>
+                            <span class="reels-name verified-name">${profile.full_name || 'Usuário'}${getVerifiedBadgeHtml(profile)}</span>
                         </div>
                         <div class="reels-caption">${escapeHtml(caption)}</div>
                     </div>
@@ -4436,7 +4459,7 @@
                         ${avatarUrl ? `<img src="${avatarUrl}" alt="Avatar">` :
                         `<div class="fallback" style="background:${color};">${initial}</div>`}
                     </div>
-                    <div class="name">${profile.full_name || 'Usuário'}</div>
+                    <div class="name verified-name">${profile.full_name || 'Usuário'}${getVerifiedBadgeHtml(profile)}</div>
                     <div class="username">@${profile.username || 'usuario'}</div>
                     ${profile.bio ? `<div class="bio">${escapeHtml(profile.bio)}</div>` : '<div style="height:12px;"></div>'}
                     <div class="stats">

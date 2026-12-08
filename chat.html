@@ -3051,7 +3051,681 @@
             .info-screen .info-profile-card .profile-name { font-size: 18px; }
             .msg-media-item { max-width: 100%; }
         }
-    </style>
+    
+        /* ============================================================
+           ZONNE CHAT — NOVA ORGANIZAÇÃO VISUAL
+           Mantém os mesmos elementos e controlos da aplicação.
+           ============================================================ */
+        :root {
+            --bg: #ffffff;
+            --surface-soft: #f5f8fc;
+            --card-bg: #ffffff;
+            --card-bg-hover: #f0f6ff;
+            --border: #e7edf5;
+            --border-light: #d7e5f7;
+            --text: #172b4d;
+            --text-secondary: #71819a;
+            --text-muted: #9aa8bb;
+            --accent: #3478f6;
+            --accent-hover: #2465dc;
+            --accent-2: #66a5ff;
+            --accent-glow: rgba(52,120,246,.16);
+            --accent-soft: rgba(52,120,246,.09);
+        }
+        body { background:#f4f7fb; }
+        .top-bar {
+            height:64px; padding:0 20px; background:#fff;
+            border-bottom:1px solid #e9eef5; box-shadow:none;
+        }
+        .top-bar .left .logo { padding-left:2px; }
+        .top-bar .left .logo i { border-radius:11px; }
+        .top-bar .center { text-align:left; padding-left:14px; font-size:17px; color:#73829a; }
+        .app-container { padding:12px; gap:12px; background:#f4f7fb; }
+        .chat-list-panel {
+            width:360px; max-width:360px; min-width:300px; flex:0 0 360px;
+            border:1px solid #e8edf4; border-radius:18px; background:#fff;
+            box-shadow:0 4px 22px rgba(25,52,89,.045); overflow-y:auto;
+        }
+        .chat-list-header { padding:22px 20px 10px; }
+        .chat-list-header h2 { font-size:24px; letter-spacing:-.7px; font-weight:800; }
+        .chat-list-header .chat-count { margin-left:7px; vertical-align:3px; }
+        .chat-tabs { padding:12px 18px 10px; gap:7px; }
+        .chat-tabs .tab { border:0; border-radius:10px; padding:9px 13px; background:#f3f6fa; font-size:12px; }
+        .chat-tabs .tab.active { background:#eaf2ff; color:#2869dc; box-shadow:none; }
+        .chat-list-search { padding:8px 18px 16px; }
+        .chat-list-search .search-box { border:0; border-radius:11px; background:#f3f6fa; padding:10px 13px; }
+        .chat-list-search .search-box:focus-within { box-shadow:0 0 0 2px rgba(52,120,246,.13); }
+        #chatList { padding:0 9px 12px; }
+        .chat-item {
+            margin:3px 0; padding:12px 10px; gap:11px; border:0; border-radius:13px;
+            background:#fff; min-height:76px;
+        }
+        .chat-item:hover { background:#f7faff; }
+        .chat-item.active { background:#edf4ff; border-left:0; box-shadow:inset 3px 0 #3478f6; }
+        .chat-item .chat-avatar { width:50px; height:50px; border:0; }
+        .chat-item .chat-info .chat-name { gap:5px; font-size:14px; font-weight:750; }
+        .chat-item .chat-info .chat-last-msg { margin-top:5px; font-size:12px; color:#8290a4; }
+        .chat-item .chat-meta .chat-time { font-size:10px; }
+        .chat-item .chat-meta .unread-badge { min-width:19px; height:19px; font-size:10px; box-shadow:none; }
+        .chat-item .chat-menu > button { font-size:13px; }
+        .verified-badge {
+            display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+            width:15px; height:15px; border-radius:50%; background:var(--verified-color,#2575fc);
+            color:#fff; font-size:8px; line-height:1; vertical-align:middle;
+        }
+        .chat-view-panel {
+            border:1px solid #e8edf4; border-radius:18px; overflow:hidden;
+            background:#f7f9fc; box-shadow:0 4px 22px rgba(25,52,89,.045);
+        }
+        .chat-view-header {
+            height:70px; padding:0 20px; background:#fff; border-bottom:1px solid #e9eef5;
+        }
+        .chat-view-header .cv-avatar { width:43px; height:43px; border:0; }
+        .chat-view-header .cv-info .cv-name { display:flex; align-items:center; gap:7px; font-size:15px; font-weight:800; }
+        .chat-view-header .cv-info .cv-members { margin-top:3px; font-size:11px; color:#8b99ad; }
+        .chat-messages {
+            padding:22px clamp(14px,3vw,38px) 18px;
+            background-color:#f6f8fc;
+            background-image:radial-gradient(#dce6f4 0.7px, transparent .7px);
+            background-size:18px 18px;
+        }
+        .message-date-divider {
+            border:0; border-radius:20px; background:#e9eff8; color:#73829a;
+            box-shadow:none; padding:6px 14px; font-size:10px; font-weight:700;
+        }
+        .message-item { max-width:76%; gap:8px; }
+        .message-item .msg-avatar { width:29px; height:29px; border:0; }
+        .message-item .msg-bubble {
+            padding:11px 14px; border:0; border-radius:16px 16px 16px 5px;
+            box-shadow:0 2px 7px rgba(25,52,89,.055); font-size:14px;
+        }
+        .message-item.sent .msg-bubble {
+            background:#3478f6; border-radius:16px 16px 5px 16px;
+            box-shadow:0 3px 10px rgba(52,120,246,.13);
+        }
+        .message-item .msg-bubble .msg-text { font-size:14px; line-height:1.55; }
+        .chat-input-area {
+            padding:12px 16px 15px; background:#fff; border-top:1px solid #e9eef5;
+        }
+        .chat-input-area .chat-input-row { gap:10px; align-items:center; }
+        .chat-input-area .chat-input-row .input-wrapper {
+            min-height:49px; background:#f4f7fb; border:1px solid #edf1f6;
+            border-radius:15px; padding-left:14px;
+        }
+        .chat-input-area .chat-input-row .input-wrapper:focus-within {
+            background:#fff; box-shadow:0 0 0 2px rgba(52,120,246,.1);
+        }
+        .chat-input-area .chat-input-row .send-btn {
+            width:46px; height:46px; border-radius:14px; box-shadow:none;
+        }
+        .empty-chat-state { background:transparent; }
+        .empty-chat-state i { color:#a9c8f8; }
+        .fab-container { right:28px; bottom:28px; }
+        @media (max-width:768px) {
+            .top-bar { height:58px; padding:0 12px; }
+            .top-bar .center { text-align:center; padding:0; font-size:15px; }
+            .app-container { padding:0; gap:0; background:#fff; }
+            .chat-list-panel {
+                width:100%; max-width:100%; min-width:0; flex:1 1 auto;
+                border:0; border-radius:0; box-shadow:none; padding-bottom:8px;
+            }
+            .chat-list-header { padding:20px 18px 8px; }
+            .chat-list-header h2 { font-size:25px; }
+            .chat-tabs { padding:10px 17px; }
+            .chat-list-search { padding:7px 17px 13px; }
+            #chatList { padding:0 10px 90px; }
+            .chat-item { padding:12px 10px; min-height:74px; }
+            .chat-item .chat-avatar { width:49px; height:49px; }
+            .chat-view-panel { border:0; border-radius:0; box-shadow:none; }
+            .chat-view-header { height:62px; padding:0 10px; }
+            .chat-view-header .back-to-list { display:flex !important; }
+            .chat-messages { padding:15px 12px 12px; }
+            .message-item { max-width:88%; }
+            .chat-input-area { padding:8px 10px calc(9px + env(safe-area-inset-bottom)); }
+            .fab-container { right:18px; bottom:22px; }
+        }
+        @media (max-width:380px) {
+            .chat-list-header { padding-top:16px; }
+            .chat-tabs .tab { padding:8px 10px; }
+            .chat-item .chat-avatar { width:45px; height:45px; }
+            .chat-item .chat-menu > button { padding:4px; }
+        }
+
+    
+/* ==========================================================
+   ZONNE CHAT — NOVA ORGANIZAÇÃO VISUAL
+   Mantém a paleta original e todos os componentes funcionais.
+   ========================================================== */
+.top-bar {
+    height: 66px;
+    padding: 0 clamp(14px, 3vw, 30px);
+    box-shadow: none;
+    background: var(--bg);
+}
+.top-bar .center { text-align: left; padding-left: 22px; font-size: 16px; }
+.top-bar .left .logo { padding-left: 2px; }
+
+.app-container {
+    padding: 18px clamp(12px, 2.4vw, 30px) 22px;
+    gap: 18px;
+    background: var(--surface-soft);
+    align-items: stretch;
+}
+
+.chat-list-panel {
+    width: clamp(300px, 33%, 390px);
+    max-width: 390px;
+    min-width: 290px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--bg);
+    box-shadow: 0 5px 22px var(--accent-glow);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.chat-list-header {
+    padding: 23px 22px 12px;
+    background: var(--bg);
+}
+.chat-list-header h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 21px;
+    letter-spacing: -.45px;
+}
+.chat-list-header .chat-count { margin-left: auto; }
+.chat-tabs {
+    padding: 9px 18px 13px;
+    gap: 7px;
+}
+.chat-tabs .tab {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 11px;
+    font-size: 12px;
+    border-radius: 11px;
+}
+.chat-list-search { padding: 4px 18px 15px; }
+.chat-list-search .search-box { border-radius: 12px; padding: 11px 13px; }
+#chatList { padding: 2px 10px 18px; }
+.chat-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 3px 0;
+    min-height: 78px;
+    padding: 12px 11px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: transparent;
+    transition: background .18s ease, border-color .18s ease;
+}
+.chat-item:hover { background: var(--surface-soft); }
+.chat-item.active {
+    background: var(--accent-soft);
+    border-color: var(--border-light);
+    box-shadow: none;
+}
+.chat-item .chat-avatar { width: 51px; height: 51px; flex: 0 0 51px; }
+.chat-item .chat-info { min-width: 0; flex: 1; }
+.chat-item .chat-info .chat-name { display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; }
+.chat-item .chat-info .chat-last-msg { margin-top: 5px; font-size: 12px; line-height: 1.4; }
+.chat-item .chat-meta { align-self: stretch; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 7px; }
+.chat-item .chat-meta .chat-time { font-size: 10px; }
+.chat-item .chat-meta .unread-badge { min-width: 19px; height: 19px; }
+.chat-item .chat-menu { align-self: center; }
+
+.chat-view-panel {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--bg);
+    box-shadow: 0 5px 22px var(--accent-glow);
+}
+.chat-view-header {
+    height: 76px;
+    min-height: 76px;
+    padding: 0 23px;
+    gap: 13px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+.chat-view-header .cv-avatar { width: 46px; height: 46px; }
+.chat-view-header .cv-info .cv-name { font-size: 15px; font-weight: 750; }
+.chat-view-header .cv-info .cv-members { margin-top: 4px; font-size: 11px; }
+.chat-messages {
+    padding: 24px clamp(16px, 3.5vw, 48px) 22px;
+    gap: 9px;
+    background: var(--surface-soft);
+}
+.message-item { max-width: min(76%, 620px); gap: 9px; }
+.message-item .msg-avatar { width: 30px; height: 30px; }
+.message-item .msg-bubble { padding: 11px 14px; border-radius: 15px; }
+.message-date-divider { margin: 12px auto; }
+.chat-input-area {
+    padding: 13px 20px 16px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+}
+.chat-input-area .chat-input-row { gap: 11px; max-width: 100%; }
+.chat-input-area .chat-input-row .input-wrapper {
+    min-height: 48px;
+    border-radius: 15px;
+    padding: 4px 9px 4px 15px;
+}
+.chat-input-area .chat-input-row .input-wrapper textarea { min-height: 34px; padding-top: 8px; }
+.chat-input-area .chat-input-row .send-btn { width: 47px; height: 47px; flex: 0 0 47px; }
+.no-chat-message { padding: 10px 12px; }
+.fab-container { right: 28px; bottom: 28px; }
+
+/* Estado sem conversa: painel de boas-vindas centralizado */
+.empty-chat-state { max-width: 360px; margin: auto; padding: 34px 24px; }
+.empty-chat-state i { margin-bottom: 17px; }
+
+@media (min-width: 1100px) {
+    .chat-list-panel { width: 365px; }
+    .chat-view-panel { min-width: 0; }
+}
+
+@media (max-width: 768px) {
+    .top-bar { height: 58px; padding: 0 13px; }
+    .top-bar .center { padding-left: 10px; text-align: center; font-size: 15px; }
+    .app-container { padding: 0; gap: 0; background: var(--bg); }
+    .chat-list-panel {
+        width: 100%; max-width: 100%; min-width: 0;
+        border: 0; border-radius: 0; box-shadow: none;
+        position: absolute; inset: 0; height: 100%;
+        transform: translateX(0); z-index: 15;
+    }
+    .chat-list-panel.hidden { transform: translateX(-100%); display: block; }
+    .chat-list-header { padding: 20px 18px 10px; }
+    .chat-list-header h2 { font-size: 22px; }
+    .chat-tabs { padding: 9px 16px 13px; }
+    .chat-list-search { padding: 3px 16px 13px; }
+    #chatList { padding: 0 10px 90px; }
+    .chat-item { min-height: 76px; padding: 10px 9px; }
+    .chat-view-panel {
+        width: 100%; flex: 1; position: relative; z-index: 5;
+        border: 0; border-radius: 0; box-shadow: none;
+    }
+    .chat-view-header { height: 64px; min-height: 64px; padding: 0 12px; }
+    .chat-view-header .back-to-list { display: flex !important; align-items: center; justify-content: center; }
+    .chat-view-header .cv-avatar { width: 40px; height: 40px; }
+    .chat-messages { padding: 15px 12px 13px; }
+    .message-item { max-width: 88%; }
+    .chat-input-area { padding: 8px 10px calc(9px + env(safe-area-inset-bottom)); }
+    .chat-input-area .chat-input-row { gap: 8px; }
+    .chat-input-area .chat-input-row .input-wrapper { min-height: 45px; }
+    .chat-input-area .chat-input-row .send-btn { width: 43px; height: 43px; flex-basis: 43px; }
+    .fab-container { right: 17px; bottom: 20px; }
+}
+@media (max-width: 420px) {
+    .top-bar .left .logo span { font-size: 17px; }
+    .top-bar .center { font-size: 14px; }
+    .chat-list-header { padding-top: 17px; }
+    .chat-tabs .tab { padding: 8px 7px; font-size: 11px; }
+    .chat-item .chat-avatar { width: 47px; height: 47px; }
+    .chat-item .chat-info .chat-name { font-size: 13px; }
+    .chat-item .chat-info .chat-last-msg { font-size: 11px; }
+    .chat-view-header .cv-info .cv-name { font-size: 14px; }
+    .chat-input-area .chat-input-row .input-wrapper textarea { font-size: 14px; }
+}
+
+
+
+        /* ============================================================
+           ZONNE — NOVA ORGANIZAÇÃO DA TELA DE INFORMAÇÕES DO CHAT
+           Mantém a paleta original e não altera os componentes funcionais.
+           ============================================================ */
+        .info-screen {
+            padding: 0;
+            gap: 0;
+            background: var(--bg);
+        }
+        .info-screen .info-header {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            min-height: 62px;
+            margin: 0;
+            padding: 10px 18px;
+            background: var(--surface, var(--bg));
+            border-bottom: 1px solid var(--border);
+        }
+        .info-screen .info-header .back-btn-info {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+        }
+        .info-screen .info-header h2 {
+            font-size: 17px;
+            letter-spacing: -.25px;
+        }
+        #infoScreenContent {
+            width: min(100%, 760px);
+            margin: 0 auto;
+            padding: 20px clamp(14px, 3vw, 28px) 34px;
+        }
+        .info-screen .info-profile-card {
+            position: relative;
+            display: grid;
+            grid-template-columns: 82px minmax(0, 1fr);
+            grid-template-rows: auto auto auto;
+            align-items: center;
+            justify-items: start;
+            column-gap: 17px;
+            padding: 20px;
+            margin: 0 0 22px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: var(--card-bg, var(--surface));
+            text-align: left;
+        }
+        .info-screen .info-profile-card .profile-avatar {
+            grid-column: 1;
+            grid-row: 1 / span 3;
+            width: 82px;
+            height: 82px;
+            margin: 0;
+            border: 2px solid var(--border-light);
+        }
+        .info-screen .info-profile-card .profile-name {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-width: 0;
+            font-size: 18px;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+        .info-screen .info-profile-card .profile-username {
+            grid-column: 2;
+            grid-row: 2;
+            margin-top: 4px;
+            font-size: 13px;
+        }
+        .info-screen .info-profile-card .profile-status {
+            grid-column: 2;
+            grid-row: 3;
+            margin-top: 7px;
+            font-size: 12px;
+        }
+        .info-screen .info-profile-card .btn-profile {
+            grid-column: 1 / -1;
+            justify-self: stretch;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 17px !important;
+            min-height: 42px;
+            border-radius: 12px !important;
+        }
+        .info-screen .info-section-title {
+            display: flex;
+            align-items: center;
+            margin: 22px 2px 10px;
+            padding: 0;
+            font-size: 12px;
+            letter-spacing: .55px;
+        }
+        .info-screen #infoMemberList,
+        .info-screen #infoFileListPrivate,
+        .info-screen #infoFileListGroup {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: var(--card-bg, var(--surface));
+        }
+        .info-screen .info-member {
+            min-height: 66px;
+            padding: 10px 13px;
+            gap: 11px;
+            border-bottom: 1px solid var(--border);
+        }
+        .info-screen .info-member:last-child { border-bottom: 0; }
+        .info-screen .info-member .im-avatar {
+            width: 42px;
+            height: 42px;
+        }
+        .info-screen .info-member .im-name {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            min-width: 0;
+            font-size: 13px;
+            font-weight: 650;
+        }
+        .info-screen .info-member .im-name .owner-tag,
+        .info-screen .info-member .im-name .admin-tag {
+            margin-left: 3px;
+            font-size: 10px;
+        }
+        .info-screen .info-member .im-actions { gap: 3px; }
+        .info-screen .info-member .im-actions button {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .info-screen .verified-badge {
+            display: inline-flex;
+            width: 17px;
+            height: 17px;
+            flex: 0 0 17px;
+            margin-left: 1px;
+            vertical-align: middle;
+        }
+        .info-screen .verified-badge svg { width: 100%; height: 100%; display: block; }
+        .info-screen #infoFileListPrivate,
+        .info-screen #infoFileListGroup { padding: 10px 13px; min-height: 44px; }
+        .info-screen #infoScreenContent > div[style*="margin-top: 20px"] {
+            display: flex !important;
+            flex-wrap: wrap;
+            gap: 9px !important;
+            margin-top: 22px !important;
+        }
+        .info-screen #infoScreenContent > div[style*="margin-top: 20px"] button {
+            flex: 1 1 145px;
+            justify-content: center;
+            min-height: 42px;
+            border-radius: 12px !important;
+            padding: 9px 13px !important;
+        }
+        @media (max-width: 600px) {
+            .info-screen .info-header { min-height: 58px; padding: 8px 13px; }
+            #infoScreenContent { padding: 14px 13px 28px; }
+            .info-screen .info-profile-card { padding: 16px; grid-template-columns: 70px minmax(0,1fr); column-gap: 13px; border-radius: 15px; }
+            .info-screen .info-profile-card .profile-avatar { width: 70px; height: 70px; }
+            .info-screen .info-profile-card .profile-name { font-size: 16px; }
+            .info-screen .info-profile-card .profile-username { font-size: 12px; }
+            .info-screen .info-member { padding: 9px 10px; }
+        }
+        @media (max-width: 360px) {
+            .info-screen .info-profile-card { grid-template-columns: 58px minmax(0,1fr); column-gap: 10px; padding: 13px; }
+            .info-screen .info-profile-card .profile-avatar { width: 58px; height: 58px; }
+            .info-screen .info-profile-card .profile-name { font-size: 15px; }
+        }
+
+
+
+/* ===== CHAT INFO: ORGANIZAÇÃO EM SECÇÕES ===== */
+.info-screen {
+    padding: 0 !important;
+    background: var(--bg) !important;
+}
+.info-screen .info-header {
+    padding: 12px 18px !important;
+    margin: 0 !important;
+    background: var(--surface, var(--bg)) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+#infoScreenContent {
+    width: min(100%, 720px) !important;
+    margin: 0 auto !important;
+    padding: 18px clamp(13px, 3vw, 25px) 34px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.info-screen .info-profile-card {
+    display: grid !important;
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    align-items: center !important;
+    justify-items: start !important;
+    gap: 4px 15px !important;
+    padding: 18px !important;
+    margin: 0 !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    background: var(--card-bg, var(--surface)) !important;
+    text-align: left !important;
+}
+.info-screen .info-profile-card .profile-avatar {
+    grid-column: 1 !important;
+    grid-row: 1 / span 3 !important;
+    width: 76px !important;
+    height: 76px !important;
+    margin: 0 !important;
+}
+.info-screen .info-profile-card .profile-name {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    min-width: 0;
+    font-size: 17px !important;
+    line-height: 1.3;
+}
+.info-screen .info-profile-card .profile-username {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    margin: 2px 0 0 !important;
+}
+.info-screen .info-profile-card .profile-status {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+    margin: 5px 0 0 !important;
+}
+.info-screen .info-profile-card .btn-profile {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    min-height: 42px;
+    margin: 15px 0 0 !important;
+    border-radius: 11px !important;
+}
+.info-screen .info-section-block {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 14px 14px 12px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--card-bg, var(--surface));
+}
+.info-screen .info-section-title {
+    display: flex !important;
+    align-items: center;
+    margin: 0 0 11px !important;
+    padding: 0 0 10px !important;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary) !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+    letter-spacing: .65px !important;
+    text-transform: uppercase;
+}
+.info-screen #infoMemberList,
+.info-screen #infoFileListPrivate,
+.info-screen #infoFileListGroup {
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+.info-screen #infoFileListPrivate,
+.info-screen #infoFileListGroup {
+    min-height: 34px;
+    padding: 0 !important;
+}
+.info-screen .info-member {
+    min-height: 60px;
+    padding: 9px 2px !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+.info-screen .info-member:last-child { border-bottom: 0 !important; }
+.info-screen .info-member .im-avatar { width: 42px !important; height: 42px !important; }
+.info-screen .info-member .im-name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+    font-size: 13px !important;
+    font-weight: 650;
+}
+.info-screen .verified-badge {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 19px !important;
+    height: 19px !important;
+    flex: 0 0 19px !important;
+    margin-left: 1px;
+    vertical-align: middle;
+}
+.info-screen .verified-badge svg { display: block; width: 100%; height: 100%; }
+.info-screen .info-actions-block {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 9px !important;
+    margin: 0 !important;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--card-bg, var(--surface));
+}
+.info-screen .info-actions-block button {
+    flex: 1 1 145px;
+    justify-content: center;
+    min-height: 42px;
+    border-radius: 11px !important;
+    padding: 9px 13px !important;
+}
+@media (max-width: 600px) {
+    #infoScreenContent { padding: 13px 12px 25px !important; gap: 12px; }
+    .info-screen .info-header { padding: 10px 13px !important; }
+    .info-screen .info-profile-card {
+        grid-template-columns: 66px minmax(0,1fr) !important;
+        column-gap: 12px !important;
+        padding: 14px !important;
+        border-radius: 14px !important;
+    }
+    .info-screen .info-profile-card .profile-avatar { width: 66px !important; height: 66px !important; }
+    .info-screen .info-profile-card .profile-name { font-size: 15px !important; }
+    .info-screen .info-section-block { padding: 12px 12px 10px; border-radius: 13px; }
+}
+@media (max-width: 360px) {
+    .info-screen .info-profile-card { grid-template-columns: 56px minmax(0,1fr) !important; padding: 12px !important; }
+    .info-screen .info-profile-card .profile-avatar { width: 56px !important; height: 56px !important; }
+}
+
+</style>
 </head>
 <body>
 
@@ -3953,6 +4627,9 @@
                 chatListEl.innerHTML = filtered.map(function(chat) {
                     const isGroup = chat.type === 'group';
                     const chatName = isGroup ? chat.name : getChatPartnerName(chat);
+                    const chatPartner = !isGroup ? chat._members?.find(function(m) { return m.user_id !== currentUser.id; }) : null;
+                    const chatPartnerProfile = chatPartner ? profileCache.get(chatPartner.user_id) : null;
+                    const verifiedBadge = !isGroup ? getVerifiedBadgeHtml(chatPartnerProfile) : '';
                     const chatPhoto = isGroup ? chat.photo : getChatPartnerPhoto(chat);
                     const color = '#3b82f6';
                     const initial = (chatName || 'U')[0].toUpperCase();
@@ -4013,7 +4690,8 @@
                             </div>
                             <div class="chat-info">
                                 <div class="chat-name">
-                                    ${escapeHtml(chatName)}
+                                    <span class="chat-name-text">${escapeHtml(chatName)}</span>
+                                    ${verifiedBadge}
                                     ${isGroup ? '<span class="chat-type-badge">Grupo</span>' : ''}
                                 </div>
                                 <div class="chat-last-msg">
@@ -4066,6 +4744,20 @@
             }
 
             window.toggleChatItemMenu = function() {};
+
+            function getVerifiedBadgeHtml(profile) {
+                if (!profile) return '';
+                const val = String(profile.is_verified || '').trim().toLowerCase();
+                const isVerified = profile.is_verified === true || val === 'true' || val === 'sim' || val === '1';
+                if (!isVerified) return '';
+                const badgeColor = escapeHtml(profile.verified_color || '#2575fc');
+                return `
+                    <span class="verified-badge" title="Conta verificada" style="color:${badgeColor};">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
+                        </svg>
+                    </span>`;
+            }
 
             function getChatPartnerName(chat) {
                 if (chat.type === 'group') return chat.name || 'Grupo';
@@ -4261,7 +4953,10 @@
                     if (photo) avatarEl.innerHTML = '<img src="' + photo + '" alt="Avatar" />';
                     else avatarEl.innerHTML = '<div class="fallback" style="background:' + color + ';">' + initial + '</div>';
                 }
-                document.getElementById('cvName').textContent = name;
+                const nameEl = document.getElementById('cvName');
+                const partner = !isGroup ? currentChatData._members?.find(function(m) { return m.user_id !== currentUser.id; }) : null;
+                const partnerProfile = partner ? profileCache.get(partner.user_id) : null;
+                if (nameEl) nameEl.innerHTML = '<span>' + escapeHtml(name) + '</span>' + (!isGroup ? getVerifiedBadgeHtml(partnerProfile) : '');
                 document.getElementById('cvMembers').textContent = isGroup ? (currentChatData._members?.length || 0) + ' membros' : 'Conversa privada';
             }
 
@@ -4402,12 +5097,14 @@
                             <div class="profile-avatar">
                                 ${avatar ? '<img src="' + avatar + '" alt="Avatar" />' : '<div class="fallback" style="background:' + color + ';">' + initial + '</div>'}
                             </div>
-                            <div class="profile-name">${escapeHtml(profile.full_name || 'Usuário')}</div>
+                            <div class="profile-name">${escapeHtml(profile.full_name || 'Usuário')}${getVerifiedBadgeHtml(profile)}</div>
                             <div class="profile-username">@${escapeHtml(profile.username || 'usuario')}</div>
                             <div class="profile-status"><i class="fas fa-circle" style="font-size:10px;margin-right:4px;"></i>Disponível</div>
                         </div>
-                        <div class="info-section-title">Arquivos compartilhados</div>
-                        <div id="infoFileListPrivate">Carregando...</div>
+                        <section class="info-section-block">
+                            <div class="info-section-title">Arquivos compartilhados</div>
+                            <div id="infoFileListPrivate">Carregando...</div>
+                        </section>
                     `;
                     infoScreenContent.innerHTML = html;
                     await loadPrivateFiles();
@@ -4426,10 +5123,14 @@
                             <i class="fas fa-plus"></i> Adicionar amigos
                         </button>
                     </div>
-                    <div class="info-section-title">Membros</div>
-                    <div id="infoMemberList">Carregando...</div>
-                    <div class="info-section-title">Arquivos compartilhados</div>
-                    <div id="infoFileListGroup">Carregando...</div>
+                    <section class="info-section-block info-members-section">
+                        <div class="info-section-title">Membros</div>
+                        <div id="infoMemberList">Carregando...</div>
+                    </section>
+                    <section class="info-section-block info-files-section">
+                        <div class="info-section-title">Arquivos compartilhados</div>
+                        <div id="infoFileListGroup">Carregando...</div>
+                    </section>
                 `;
 
                 const isOwner = currentChatData.created_by === currentUser.id;
@@ -4437,7 +5138,7 @@
                 const canManage = isOwner || myRole === 'admin';
                 if (canManage) {
                     html += `
-                        <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <div class="info-actions-block" style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
                             <button onclick="closeGroup('${currentChatData.id}')" style="background:var(--danger-soft);border:1px solid var(--danger);color:var(--danger);border-radius:30px;padding:10px 20px;cursor:pointer;font-family:var(--font);font-weight:600;display:flex;align-items:center;gap:8px;">
                                 <i class="fas fa-times-circle"></i> Fechar grupo
                             </button>
@@ -4448,7 +5149,7 @@
                     `;
                 } else {
                     html += `
-                        <div style="margin-top: 20px;">
+                        <div class="info-actions-block" style="margin-top: 20px;">
                             <button onclick="leaveGroup('${currentChatData.id}')" style="background:var(--warning-soft);border:1px solid var(--warning);color:var(--warning);border-radius:30px;padding:10px 20px;cursor:pointer;font-family:var(--font);font-weight:600;display:flex;align-items:center;gap:8px;">
                                 <i class="fas fa-sign-out-alt"></i> Sair do grupo
                             </button>
@@ -4488,7 +5189,7 @@
                                 ${avatar ? '<img src="' + avatar + '" alt="Avatar" />' : '<div class="fallback" style="background:' + color + ';">' + initial + '</div>'}
                             </div>
                             <div class="im-name">
-                                ${escapeHtml(p.full_name || 'Usuário')}
+                                ${escapeHtml(p.full_name || 'Usuário')}${getVerifiedBadgeHtml(p)}
                                 ${isCreator ? '<span class="owner-tag">Criador</span>' : ''}
                                 ${role === 'admin' && !isCreator ? '<span class="admin-tag">Admin</span>' : ''}
                             </div>

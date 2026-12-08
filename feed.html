@@ -4610,8 +4610,93 @@ body.zonne-starting > .top-bar { display:none!important; }
   .post-media-viewer .pmv-actions {width:100%!important;min-height:88px!important;height:88px!important}
   .post-media-viewer .pmv-stage {height:calc(100% - 104px)!important;padding:12px!important}
 }
+
+
+        /* Selo de conta verificada no feed e no card de perfil */
+        #feedPosts .post-card .post-header .user-info .name {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-wrap: nowrap;
+            gap: 5px;
+            width: fit-content;
+            max-width: 100%;
+            text-align: left;
+        }
+        .user-card .user-card-name {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 6px;
+            text-align: left;
+        }
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 17px;
+            height: 17px;
+            flex: 0 0 17px;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        .verified-badge svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
 </style>
 
+
+<style id="user-card-white-theme">
+.user-card-overlay .user-card {
+    background:#ffffff!important;
+    color:#17233b!important;
+    border:1px solid #e9edf4!important;
+    box-shadow:0 22px 65px rgba(20,35,65,.20)!important;
+}
+.user-card-overlay .user-card .name {color:#17233b!important;}
+.user-card-overlay .user-card .username {color:#78849a!important;}
+.user-card-overlay .user-card .bio {color:#65718a!important;}
+.user-card-overlay .user-card .stats .stat .number {color:#17233b!important;}
+.user-card-overlay .user-card .stats .stat .label {color:#78849a!important;}
+.user-card-overlay .user-card .close-card {color:#66728a!important;}
+.user-card-overlay .user-card .card-actions .btn-profile {background:#eef2ff!important;color:#3859d9!important;}
+.user-card-overlay .user-card .card-actions .btn-follow.following {background:#eef1f6!important;color:#53617b!important;}
+</style>
+
+<style id="zonne-story-and-name-fixes">
+/* Nome e selo alinhados à esquerda, sem centralização */
+#feedPosts .post-card .post-header .user-info {text-align:left!important;align-items:flex-start!important}
+#feedPosts .post-card .post-header .user-info .name {margin:0!important;text-align:left!important;justify-content:flex-start!important}
+/* Stories: círculos e botões mantêm proporção quadrada/circular em qualquer ecrã */
+.stories-row {align-items:flex-start!important;min-height:100px!important;padding-top:5px!important;padding-bottom:7px!important}
+.story-item {width:70px!important;min-width:70px!important;flex:0 0 70px!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+.story-item .story-circle {width:66px!important;height:66px!important;min-width:66px!important;min-height:66px!important;max-width:66px!important;max-height:66px!important;aspect-ratio:1/1!important;flex:0 0 66px!important;box-sizing:border-box!important;border-radius:50%!important;overflow:hidden!important}
+.story-item .story-circle .inner {width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%!important;overflow:hidden!important}
+.story-item.add-story .story-circle .inner {display:grid!important;place-items:center!important;font-size:27px!important}
+.story-item .story-name {width:68px!important;max-width:68px!important;text-align:center!important;line-height:1.25!important;margin-top:2px!important}
+.story-composer-preview {width:100%;height:112px;border-radius:17px;margin:0 0 13px;display:flex;align-items:center;justify-content:center;padding:15px;overflow:hidden;background:linear-gradient(135deg,#172554,#4f46e5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:background .2s}
+.story-composer-preview span {max-width:100%;max-height:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;text-align:center;color:#fff;font-size:17px;font-weight:800;line-height:1.35;text-shadow:0 2px 12px #0005;overflow-wrap:anywhere}
+.story-composer-colors {margin:12px 0 4px;padding:13px;border:1px solid #e9edf5;border-radius:15px;background:#f8f9fc}
+.story-composer-colors-head {display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.story-composer-colors-head strong {font-size:12px;color:#25324d}
+.story-composer-colors-head small {font-size:10px;color:#8b95a8}
+.story-composer-color-grid {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.story-composer-color {width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:1/1!important;border-radius:50%!important;border:3px solid #fff!important;box-shadow:0 0 0 1px #dce2ed!important;padding:0!important;cursor:pointer}
+.story-composer-color.active {box-shadow:0 0 0 2px #3157e8!important;transform:scale(1.08)}
+@media(max-width:480px){.story-composer-color-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.story-composer-preview{height:126px}.story-item{width:72px!important;min-width:72px!important;flex-basis:72px!important}}
+</style>
+
+<style id="zonne-story-emoji-horizontal">
+.story-composer-preview{position:relative!important;isolation:isolate!important}.story-composer-preview>span{position:relative!important;z-index:2!important}
+.story-composer-emoji-pattern{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);place-items:center;opacity:.23;pointer-events:none;overflow:hidden}.story-composer-emoji-pattern span{font-size:23px;filter:drop-shadow(0 2px 4px #0003);transform:rotate(-12deg)}
+.story-composer-emoji-section{margin:12px 0 10px;padding:12px 13px 10px;border:1px solid #e9edf5;border-radius:15px;background:#f8f9fc}.story-composer-emoji-row{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;padding:3px 2px 9px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.story-composer-emoji{flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;padding:0!important;border:1px solid #e2e7f1!important;border-radius:12px!important;background:#fff!important;font-size:23px!important;display:grid!important;place-items:center!important}.story-composer-emoji.active{border:2px solid #3157e8!important;background:#edf1ff!important;box-shadow:0 0 0 2px #3157e822!important}
+.story-composer-color-grid{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 3px 10px!important;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.story-composer-color{flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px!important;aspect-ratio:1/1!important}
+@media(max-width:480px){.story-composer-color-grid{display:flex!important;flex-wrap:nowrap!important}.story-composer-emoji-row{gap:7px}.story-composer-emoji{flex-basis:40px!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}}
+</style>
 </head>
 <body class="zonne-starting">
 <!-- CABEÇALHO PRINCIPAL -->
@@ -4894,7 +4979,31 @@ body.zonne-starting > .top-bar { display:none!important; }
 <span class="story-inline-avatar"><i class="fas fa-user"></i></span>
 <div><strong>O teu story</strong><small>Visível durante 24 horas</small></div>
 </div>
-<textarea class="story-inline-text" id="storyTextContent" oninput="updateStoryPreview()" placeholder="O que queres partilhar?"></textarea>
+<div class="story-composer-preview" id="storyComposerPreview" aria-hidden="true"><div class="story-composer-emoji-pattern" id="storyComposerEmojiPattern"></div><span id="storyComposerPreviewText">O teu texto vai aparecer aqui</span></div>
+<textarea class="story-inline-text" id="storyComposerText" oninput="updateStoryComposerPreview()" placeholder="O que queres partilhar?"></textarea>
+<div class="story-composer-style-controls" id="storyComposerStyleControls">
+<div class="story-composer-emoji-section">
+  <div class="story-composer-colors-head"><strong>Emojis de fundo</strong><small>Escolhe um emoji</small></div>
+  <div class="story-composer-emoji-row" id="storyComposerEmojis">
+    <button type="button" class="story-composer-emoji active" data-emoji="🌙">🌙</button><button type="button" class="story-composer-emoji" data-emoji="✨">✨</button><button type="button" class="story-composer-emoji" data-emoji="⭐">⭐</button><button type="button" class="story-composer-emoji" data-emoji="🌟">🌟</button><button type="button" class="story-composer-emoji" data-emoji="💫">💫</button><button type="button" class="story-composer-emoji" data-emoji="🔥">🔥</button><button type="button" class="story-composer-emoji" data-emoji="💖">💖</button><button type="button" class="story-composer-emoji" data-emoji="💜">💜</button><button type="button" class="story-composer-emoji" data-emoji="🌺">🌺</button><button type="button" class="story-composer-emoji" data-emoji="🌸">🌸</button><button type="button" class="story-composer-emoji" data-emoji="🌈">🌈</button><button type="button" class="story-composer-emoji" data-emoji="☀️">☀️</button><button type="button" class="story-composer-emoji" data-emoji="🌊">🌊</button><button type="button" class="story-composer-emoji" data-emoji="🍀">🍀</button><button type="button" class="story-composer-emoji" data-emoji="🎵">🎵</button><button type="button" class="story-composer-emoji" data-emoji="🎨">🎨</button><button type="button" class="story-composer-emoji" data-emoji="🍕">🍕</button><button type="button" class="story-composer-emoji" data-emoji="🍩">🍩</button>
+  </div>
+</div>
+<div class="story-composer-colors">
+  <div class="story-composer-colors-head"><strong>Fundos e gradientes</strong><small>Escolhe uma cor</small></div>
+  <div class="story-composer-color-grid" id="storyComposerColors">
+    <button type="button" class="story-composer-color active" data-color="linear-gradient(135deg,#172554,#4f46e5)" style="background:linear-gradient(135deg,#172554,#4f46e5)" aria-label="Azul"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#7c2d12,#f97316)" style="background:linear-gradient(135deg,#7c2d12,#f97316)" aria-label="Laranja"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#831843,#ec4899)" style="background:linear-gradient(135deg,#831843,#ec4899)" aria-label="Rosa"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#064e3b,#10b981)" style="background:linear-gradient(135deg,#064e3b,#10b981)" aria-label="Verde"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#581c87,#a855f7)" style="background:linear-gradient(135deg,#581c87,#a855f7)" aria-label="Violeta"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#111827,#475569)" style="background:linear-gradient(135deg,#111827,#475569)" aria-label="Cinza"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#0e7490,#22d3ee)" style="background:linear-gradient(135deg,#0e7490,#22d3ee)" aria-label="Turquesa"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#7f1d1d,#f43f5e)" style="background:linear-gradient(135deg,#7f1d1d,#f43f5e)" aria-label="Vermelho"></button>
+    <button type="button" class="story-composer-color" data-color="#111827" style="background:#111827" aria-label="Preto"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#f59e0b,#f97316)" style="background:linear-gradient(135deg,#f59e0b,#f97316)" aria-label="Dourado"></button>
+  </div>
+</div>
+</div>
 <div class="story-inline-media" id="storyInlineMedia" style="display:none">
 <div class="story-inline-media-preview" id="storyMediaPreviewContent"></div>
 <button class="story-inline-remove" onclick="clearStoryInlineMedia()" type="button"><i class="fas fa-times"></i> Remover mídia</button>
@@ -5805,6 +5914,29 @@ body.zonne-starting > .top-bar { display:none!important; }
                 return div.innerHTML;
             }
 
+            // Selo de verificação dos perfis
+            function getVerifiedBadgeHtml(profile) {
+                if (!profile) return '';
+
+                // Aceita boolean, número e texto, conforme o tipo guardado no Supabase.
+                const rawVerified = profile.is_verified ?? profile.verified ?? profile.account_verified ?? profile.verified_account ?? profile.verification_status;
+                const verifiedValue = String(rawVerified ?? '').trim().toLowerCase();
+                const isVerified = rawVerified === true || rawVerified === 1 ||
+                    ['true', '1', 'yes', 'sim', 'verified', 'verificado', 'approved', 'aprovado'].includes(verifiedValue);
+                if (!isVerified) return '';
+
+                let badgeColor = profile.verified_color || profile.verification_color || '#2575fc';
+                if (typeof badgeColor !== 'string' || !/^#[0-9a-fA-F]{3,8}$/.test(badgeColor)) badgeColor = '#2575fc';
+
+                return `
+                    <span class="verified-badge" title="Conta verificada" aria-label="Conta verificada" style="color:${badgeColor};">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
+                        </svg>
+                    </span>
+                `;
+            }
+
             function formatViews(n) {
                 n = Number(n) || 0;
                 if (n < 1000) return n.toString();
@@ -5834,7 +5966,10 @@ body.zonne-starting > .top-bar { display:none!important; }
                     const [postsResult, likesResult] = await Promise.all([
                         supabase
                         .from('posts')
-                        .select(`*, profiles:user_id (id, full_name, username, avatar_url, avatar_color)`)
+                        .select(`
+                            *,
+                            profiles:user_id (*)
+                        `)
                         .neq('user_id', currentUser.id)
                         .order('created_at', {
                             ascending: false
@@ -6075,7 +6210,10 @@ body.zonne-starting > .top-bar { display:none!important; }
                                 ${avatarUrl ? `<img src="${avatarUrl}" alt="Avatar">` : `<div class="fallback" style="background:${avatarColor};">${initial}</div>`}
                             </div>
                             <div class="user-info">
-                                <div class="name" onclick="openUserCard('${profile.id}')">${profile.full_name || 'Usuário'}</div>
+                                <div class="name" onclick="openUserCard('${profile.id}')">
+                                    ${escapeHtml(profile.full_name || 'Usuário')}
+                                    ${getVerifiedBadgeHtml(profile)}
+                                </div>
                                 <div class="subline">
                                     <span onclick="openUserCard('${profile.id}')">@${profile.username || 'usuario'}</span>
                                     <span class="dot"></span>
@@ -6722,7 +6860,10 @@ body.zonne-starting > .top-bar { display:none!important; }
                     error
                 } = await supabase
                     .from('posts')
-                    .select(`*, profiles:user_id (id, full_name, username, avatar_url, avatar_color)`)
+                    .select(`
+                            *,
+                            profiles:user_id (*)
+                        `)
                     .neq('user_id', currentUser.id)
                     .not('media_url', 'is', null)
                     .order('created_at', {
@@ -6824,8 +6965,8 @@ body.zonne-starting > .top-bar { display:none!important; }
                     <div class="avatar-large">
                         ${avatarUrl ? `<img src="${avatarUrl}" alt="Avatar">` : `<div class="fallback" style="background:${color};">${initial}</div>`}
                     </div>
-                    <div class="name">${profile.full_name || 'Usuário'}</div>
-                    <div class="username">@${profile.username || 'usuario'}</div>
+                    <div class="name user-card-name">${escapeHtml(profile.full_name || 'Usuário')} ${getVerifiedBadgeHtml(profile)}</div>
+                    <div class="username">@${escapeHtml(profile.username || 'usuario')}</div>
                     ${profile.bio ? `<div class="bio">${escapeHtml(profile.bio)}</div>` : ''}
                     <div class="stats">
                         <div class="stat"><div class="number" id="followersCount">${profile.followers_count || 0}</div><div class="label">Seguidores</div></div>
@@ -7162,6 +7303,7 @@ body.zonne-starting > .top-bar { display:none!important; }
                 document.getElementById('storyCreateOverlay').classList.add('active');
                 document.getElementById('storyPhotoInput').value = '';
                 document.getElementById('storyVideoInput').value = '';
+                updateStoryComposerPreview();
             };
 
             window.closeStoryCreateOptions = function() {
@@ -7283,17 +7425,71 @@ body.zonne-starting > .top-bar { display:none!important; }
             };
 
 
+            window.updateStoryComposerPreview = function() {
+                const field = document.getElementById('storyComposerText');
+                const preview = document.getElementById('storyComposerPreview');
+                const previewText = document.getElementById('storyComposerPreviewText');
+                if (!field || !preview || !previewText) return;
+                previewText.textContent = field.value.trim() || 'O teu texto vai aparecer aqui';
+                const selected = document.querySelector('#storyComposerColors .story-composer-color.active');
+                const emojiChoice = document.querySelector('#storyComposerEmojis .story-composer-emoji.active');
+                const emoji = emojiChoice ? emojiChoice.dataset.emoji : '🌙';
+                preview.style.background = selected ? selected.dataset.color : 'linear-gradient(135deg,#172554,#4f46e5)';
+                const pattern = document.getElementById('storyComposerEmojiPattern');
+                if (pattern) { pattern.innerHTML = ''; for (let i=0;i<18;i++) { const item=document.createElement('span'); item.textContent=emoji; pattern.appendChild(item); } }
+            };
+            document.querySelectorAll('#storyComposerColors .story-composer-color').forEach(option => option.addEventListener('click', function() {
+                document.querySelectorAll('#storyComposerColors .story-composer-color').forEach(item=>item.classList.remove('active'));
+                this.classList.add('active'); updateStoryComposerPreview();
+            }));
+            document.querySelectorAll('#storyComposerEmojis .story-composer-emoji').forEach(option => option.addEventListener('click', function() {
+                document.querySelectorAll('#storyComposerEmojis .story-composer-emoji').forEach(item=>item.classList.remove('active'));
+                this.classList.add('active'); updateStoryComposerPreview();
+            }));
+            window.setStoryComposerMediaMode = function(hasMedia) {
+                const controls=document.getElementById('storyComposerStyleControls');
+                const preview=document.getElementById('storyComposerPreview');
+                if(controls) controls.style.display=hasMedia?'none':'';
+                if(preview) preview.style.display=hasMedia?'none':'flex';
+            };
+
             window.publishStoryFromComposer = async function() {
-                const text = document.getElementById('storyTextContent').value.trim();
+                const field = document.getElementById('storyComposerText');
+                const text = field ? field.value.trim() : '';
                 if (storyMediaFile) {
                     await publishStoryMedia();
                     return;
                 }
-                if (text) {
-                    await publishStoryText();
+                if (!text) {
+                    alert('Escreve algo ou adiciona uma fotografia/vídeo ao story.');
                     return;
                 }
-                alert('Escreve algo ou adiciona uma fotografia/vídeo ao story.');
+                const selected = document.querySelector('#storyComposerColors .story-composer-color.active');
+                const bgColor = selected ? selected.dataset.color : 'linear-gradient(135deg,#172554,#4f46e5)';
+                const btn = document.querySelector('.story-inline-publish');
+                const original = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> A publicar…';
+                try {
+                    const emojiChoice = document.querySelector('#storyComposerEmojis .story-composer-emoji.active');
+                    const selectedEmoji = emojiChoice ? emojiChoice.dataset.emoji : '🌙';
+                    const payload = {user_id: currentUser.id, content: text, media_url: null, media_type: null, background_color: bgColor};
+                    const first = await supabase.from('stories').insert({...payload, emoji: selectedEmoji});
+                    if (first.error) {
+                        const retry = await supabase.from('stories').insert(payload);
+                        if (retry.error) throw retry.error;
+                    }
+                    field.value = '';
+                    clearStoryInlineMedia();
+                    updateStoryComposerPreview();
+                    closeStoryCreateOptions();
+                    await loadStories();
+                } catch (error) {
+                    alert('Erro ao publicar story: ' + (error.message || error));
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = original;
+                }
             };
 
             window.clearStoryInlineMedia = function() {
@@ -7302,6 +7498,7 @@ body.zonne-starting > .top-bar { display:none!important; }
                 storyMediaType = null;
                 document.getElementById('storyMediaPreviewContent').innerHTML = '';
                 document.getElementById('storyInlineMedia').style.display = 'none';
+                setStoryComposerMediaMode(false);
                 document.getElementById('storyPhotoInput').value = '';
                 document.getElementById('storyVideoInput').value = '';
             };
@@ -7379,6 +7576,7 @@ body.zonne-starting > .top-bar { display:none!important; }
                     });
                 }
                 document.getElementById('storyInlineMedia').style.display = 'block';
+                setStoryComposerMediaMode(true);
             };
 
             window.closeStoryMediaPreview = function() {

@@ -607,6 +607,23 @@
         .load-more-btn:hover {
             background: #f0f3ff;
         }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 17px;
+            height: 17px;
+            vertical-align: middle;
+            flex-shrink: 0;
+            margin-left: 3px;
+        }
+
+        .verified-badge svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
     </style>
 </head>
 <body class="font-sans antialiased">
@@ -808,6 +825,21 @@
         const d = document.createElement('div');
         d.textContent = text || '';
         return d.innerHTML;
+    }
+
+    // Mesmo critério usado na página perfil.html para identificar contas verificadas.
+    function getVerifiedBadgeHtml(profile) {
+        if (!profile) return '';
+        const val = String(profile.is_verified || '').trim().toLowerCase();
+        const isVerified = profile.is_verified === true || val === 'true' || val === 'sim' || val === '1';
+        if (!isVerified) return '';
+        const badgeColor = escapeHtml(profile.verified_color || '#2575fc');
+        return `
+            <span class="verified-badge" title="Conta verificada" style="color:${badgeColor};">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
+                </svg>
+            </span>`;
     }
 
     function formatCompactNumber(num) {
@@ -1112,12 +1144,12 @@
         const [rx, sx] = await Promise.all([
             supabase
                 .from('friend_requests')
-                .select('*, sender:sender_id (id, full_name, username, avatar_url, avatar_color)')
+                .select('*, sender:sender_id (id, full_name, username, avatar_url, avatar_color, is_verified, verified_color)')
                 .eq('receiver_id', currentUser.id)
                 .eq('status', 'pending'),
             supabase
                 .from('friend_requests')
-                .select('*, receiver:receiver_id (id, full_name, username, avatar_url, avatar_color)')
+                .select('*, receiver:receiver_id (id, full_name, username, avatar_url, avatar_color, is_verified, verified_color)')
                 .eq('sender_id', currentUser.id)
                 .eq('status', 'pending')
         ]);
@@ -1134,7 +1166,7 @@
     async function loadFriends() {
         const { data } = await supabase
             .from('friends')
-            .select('friend_id, profiles:friend_id (id, full_name, username, avatar_url, avatar_color)')
+            .select('friend_id, profiles:friend_id (id, full_name, username, avatar_url, avatar_color, is_verified, verified_color)')
             .eq('user_id', currentUser.id);
 
         friends = data ? data.map(f => f.profiles).filter(Boolean) : [];
@@ -1339,7 +1371,7 @@
                         </div>
                     </div>
                     <div class="mb-1.5">
-                        <h2 onclick="openUserCard('${user.id}')" style="cursor:pointer;font-size:14px;font-weight:700;color:#202538;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(name)}</h2>
+                        <h2 onclick="openUserCard('${user.id}')" style="cursor:pointer;font-size:14px;font-weight:700;color:#202538;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(name)}${getVerifiedBadgeHtml(user)}</h2>
                         <p style="font-size:11px;font-weight:500;color:#9298a6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@${escapeHtml(username)}</p>
                     </div>
                     ${mutual ? `<div style="margin-top:6px">${mutual}</div>` : ''}
@@ -1708,7 +1740,7 @@
                     : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:26px;background:${color};">${ini}</div>`}
             </div>
 
-            <div style="font-size:17px;font-weight:700;color:#202538;">${escapeHtml(p.full_name || 'Usuário')}</div>
+            <div style="font-size:17px;font-weight:700;color:#202538;">${escapeHtml(p.full_name || 'Usuário')}${getVerifiedBadgeHtml(p)}</div>
             <div style="font-size:12px;font-weight:500;color:#9298a6;">@${escapeHtml(p.username || 'usuario')}</div>
 
             ${mcount > 0

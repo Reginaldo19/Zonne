@@ -156,6 +156,35 @@
             animation: screenEnter 0.3s ease forwards;
         }
 
+        /* Selo de conta verificada */
+        .verified-badge {
+            display: inline-flex;
+            width: 17px;
+            height: 17px;
+            flex: 0 0 17px;
+            align-items: center;
+            justify-content: center;
+            color: var(--verified-color, #2563eb);
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+        .verified-badge svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .profile-summary-name {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            gap: 2px;
+        }
+        .profile-summary-name .profile-name-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
         /* SweetAlert2 */
         .swal2-popup {
             border-radius: 24px !important;
@@ -833,6 +862,26 @@
             let screenStack = ['screen-main'];
             const DEVICE_SESSION_STORAGE_KEY = 'zonne_device_session_id';
 
+            function isVerifiedProfile(profile) {
+                if (!profile) return false;
+                const value = profile.is_verified ?? profile.verified ?? profile.isVerified;
+                return value === true || value === 1 ||
+                    String(value).toLowerCase() === 'true' || String(value) === '1';
+            }
+
+            function getVerifiedBadgeHtml(profile) {
+                if (!isVerifiedProfile(profile)) return '';
+                const rawColor = String(profile.verified_color || '#2563eb');
+                const color = /^#[0-9a-f]{3,8}$/i.test(rawColor) ? rawColor : '#2563eb';
+                return `<span class="verified-badge" title="Conta verificada" aria-label="Conta verificada" style="--verified-color:${color}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" d="M12 1.8l2.55 1.52 2.96-.18 1.35 2.64 2.64 1.35-.18 2.96L22.8 12l-1.48 2.55.18 2.96-2.64 1.35-1.35 2.64-2.96-.18L12 22.8l-2.55-1.48-2.96.18-1.35-2.64-2.64-1.35.18-2.96L1.2 12l1.48-2.55-.18-2.96 2.64-1.35 1.35-2.64 2.96.18L12 1.8z"/>
+                        <path d="m7.7 12.1 2.8 2.8 5.9-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>`;
+            }
+
+
             // ============================================================
             // ABAS DE EDITAR PERFIL & DETECÇÃO DE ALTERAÇÕES
             // ============================================================
@@ -1391,7 +1440,10 @@
                             ${avatarHtml}
                         </div>
                         <div class="flex-1 min-w-0">
-                            <div class="font-bold text-lg text-slate-900 truncate">${currentProfile.full_name || 'Usuário Zonne'}</div>
+                            <div class="profile-summary-name">
+                                <span class="profile-name-text font-bold text-lg text-slate-900">${currentProfile.full_name || 'Usuário Zonne'}</span>
+                                ${getVerifiedBadgeHtml(currentProfile)}
+                            </div>
                             <div class="text-sm text-slate-500 truncate">@${currentProfile.username || 'usuario'}</div>
                             ${currentProfile.bio ? `<p class="text-xs text-slate-400 mt-1 line-clamp-1">${currentProfile.bio}</p>` : ''}
                         </div>
