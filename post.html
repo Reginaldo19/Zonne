@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Zonne · Publicação</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/CSS/post.css">
+</head>
+<body>
+
+    <div class="app">
+        <!-- TOP BAR -->
+        <div class="top-bar">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+            <div class="title">Publicação</div>
+            <div class="post-swipe-nav" id="postSwipeNav" style="display:none;">
+                <button id="prevPostNavBtn" title="Publicação anterior (deslizar →)" onclick="navigateAdjacentPost(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="nextPostNavBtn" title="Próxima publicação (deslizar ←)" onclick="navigateAdjacentPost(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Pílulas visuais de swipe entre publicações -->
+        <div class="swipe-edge-pill left" id="swipePrevPill"><i class="fas fa-arrow-left"></i> Anterior</div>
+        <div class="swipe-edge-pill right" id="swipeNextPill">Próxima <i class="fas fa-arrow-right"></i></div>
+
+        <!-- Toast Notification -->
+        <div class="toast-notification" id="toastNotification">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+
+        <!-- Área de rolagem principal da publicação -->
+        <div class="post-scroll" id="postScroll">
+            <div id="postContainer"></div>
+        </div>
+
+        <!-- Timer de gravação flutuante -->
+        <div class="recording-timer" id="recordingTimer">
+            <span class="rt-dot"></span>
+            <span id="recordingTime">0:00</span>
+            <span style="font-weight:400;font-size:12px;opacity:0.9;">gravando…</span>
+        </div>
+
+        <!-- Input de comentário fixo -->
+        <div class="comment-input-fixed">
+            <div class="comment-input-inner">
+                <!-- Preview de áudio gravado -->
+                <div class="audio-preview-bar" id="audioPreviewBar">
+                    <button class="ap-play" id="apPlayBtn"><i class="fas fa-play"></i></button>
+                    <div class="ap-progress" id="apProgress"><div class="ap-fill" id="apFill"></div></div>
+                    <span class="ap-time" id="apTime">0:00</span>
+                    <button class="ap-cancel" id="apCancelBtn" title="Cancelar áudio"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div class="input-row">
+                    <div class="msg-badge" id="msgBadge" title="Mensagens não lidas">
+                        <i class="far fa-envelope"></i>
+                        <span class="dot" id="msgDot" style="display:none;">0</span>
+                    </div>
+                    <button class="audio-btn" id="audioCommentBtn" title="Gravar áudio">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <div class="input-wrapper">
+                        <textarea id="commentInput" rows="1" placeholder="Escreva um comentário…"></textarea>
+                    </div>
+                    <button class="send-btn" id="sendCommentBtn" title="Enviar">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CARD DE DENÚNCIA ===== -->
+    <div class="report-card-overlay" id="reportCard">
+        <div class="report-inner">
+            <div class="report-header">
+                <h3><i class="fas fa-flag" style="color:var(--danger);margin-right:8px;"></i>Denunciar publicação</h3>
+                <button class="close-report" onclick="closeReport()">&times;</button>
+            </div>
+            <div class="report-body">
+                <div class="report-options" id="reportOptions">
+                    <button data-reason="Conteúdo ofensivo">Conteúdo ofensivo</button>
+                    <button data-reason="Spam">Spam</button>
+                    <button data-reason="Discurso de ódio">Discurso de ódio</button>
+                    <button data-reason="Violência">Violência</button>
+                    <button data-reason="Nudez">Nudez</button>
+                    <button data-reason="Outro">Outro</button>
+                </div>
+                <textarea id="reportDetails" placeholder="Descreva detalhadamente o motivo da denúncia (opcional)…"></textarea>
+                <div class="report-actions">
+                    <button class="btn-cancel" onclick="closeReport()">Cancelar</button>
+                    <button class="btn-submit-report" onclick="submitReport()">Enviar denúncia</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CONFIRM MODAL ===== -->
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <h3 id="confirmTitle">Confirmar</h3>
+            <p id="confirmMessage">Tem certeza?</p>
+            <div class="confirm-actions">
+                <button class="btn-cancel" id="confirmCancel">Cancelar</button>
+                <button class="btn-confirm" id="confirmOk">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== REELS OVERLAY ===== -->
+    <div class="reels-overlay" id="reelsOverlay">
+        <div class="reels-wrapper" id="reelsWrapper"></div>
+    </div>
+
+    <!-- ===== USER CARD ===== -->
+    <div class="user-card-overlay" id="userCardOverlay" onclick="if(event.target===this) closeUserCard()">
+        <div class="user-card" id="userCardContent"></div>
+    </div>
+
+    <!-- ===== LIGHTBOX TELA CHEIA (IMAGEM E VÍDEO) ===== -->
+    <div class="media-lightbox" id="mediaLightbox" onclick="if(event.target===this || event.target.id==='lbContent') closeMediaLightbox()">
+        <div class="lb-top-bar">
+            <div class="lb-badge" id="lbBadge"><i class="fas fa-image"></i> Visualização</div>
+            <div class="lb-actions">
+                <button class="lb-btn" id="lbZoomBtn" title="Ampliar/Reduzir" style="display:none;" onclick="toggleLightboxZoom()">
+                    <i class="fas fa-search-plus"></i>
+                </button>
+                <button class="lb-btn" title="Fechar (ESC)" onclick="closeMediaLightbox()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="lb-content" id="lbContent"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/Config/supabase.js"></script>
+    <script src="assets/JS/post.js"></script>
+</body>
+</html>

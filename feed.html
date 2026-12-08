@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Zonne · Feed</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/CSS/feed.css">
+</head>
+<body class="zonne-starting">
+<!-- CABEÇALHO PRINCIPAL -->
+<header class="top-bar">
+<div aria-label="Zonne - Início" class="logo" onclick="goToFeed()">
+<div class="z-mark">Z</div><div class="word">Zonne</div>
+</div>
+<div class="actions">
+<button aria-label="Curtidas e notificações" class="icon-btn" onclick="openNotifications()">
+<i class="far fa-heart"></i><span class="badge" id="notifBadge" style="display:none;">0</span>
+</button>
+<button aria-label="Mensagens" class="icon-btn" onclick="openMessages()">
+<i class="far fa-comment-dots"></i><span class="badge" id="friendBadge" style="display:none;">0</span>
+</button>
+<button aria-label="Pesquisar" class="icon-btn" onclick="goToSearch()"><i class="fas fa-search"></i></button>
+<div class="avatar-mini" id="userAvatar" onclick="goToMyProfile()">
+<div class="fallback"><i class="fas fa-user"></i></div>
+<span class="badge-avatar" id="followBadge" style="display:none;">0</span>
+</div>
+</div>
+</header>
+<!-- FEED PRINCIPAL -->
+<div class="feed-page" id="feedPage">
+<div class="zonne-feed-shell">
+<header class="zonne-feed-topbar">
+<div class="zonne-brand-lockup"><span class="zonne-brand-mark">z</span><span>ZONNE</span></div>
+<div class="zonne-topbar-actions">
+<button aria-label="Lives" class="zonne-icon-action" onclick="openLive()" type="button"><i class="fas fa-video"></i></button>
+<button aria-label="Pesquisar" class="zonne-icon-action" onclick="goToSearch()"><i class="fas fa-search"></i></button>
+<button aria-label="Friends" class="zonne-icon-action" onclick="openFriends()" type="button"><i class="far fa-user"></i></button>
+<button aria-label="Notificações" class="zonne-icon-action" onclick="openNotifications()" type="button"><i class="far fa-bell"></i></button>
+<button aria-label="Mensagens" class="zonne-icon-action" onclick="openMessages()" type="button"><i class="far fa-paper-plane"></i></button>
+</div>
+</header>
+<div class="zonne-feed-grid">
+<aside class="sidebar zonne-side-rail">
+<div class="profile-card">
+<div class="avatar-lg" id="sidebarAvatar"><div class="fallback"><i class="fas fa-user"></i></div></div>
+<div class="p-name" id="sidebarName">Usuário</div>
+<div class="p-username" id="sidebarUsername">@usuario</div>
+<div class="p-stats">
+<div class="stat"><div class="n" id="sidebarPosts">0</div><div class="l">Posts</div></div>
+<div class="stat"><div class="n" id="sidebarFollowers">0</div><div class="l">Seguidores</div></div>
+<div class="stat"><div class="n" id="sidebarFollowing">0</div><div class="l">Seguindo</div></div>
+</div>
+</div>
+<nav class="nav-menu">
+<button class="menu-item active" onclick="goToFeed()"><i class="fas fa-house"></i><span>Início</span></button>
+<button class="menu-item" onclick="goToExplore()"><i class="fas fa-compass"></i><span>Explorar</span></button>
+<button class="menu-item" onclick="openMessages()"><i class="far fa-paper-plane"></i><span>Mensagens</span><span class="menu-badge" id="sidebarMsgBadge" style="display:none;">0</span></button>
+<button class="menu-item" onclick="openNotifications()"><i class="far fa-bell"></i><span>Notificações</span></button>
+<button class="menu-item" onclick="openFriends()"><i class="fas fa-user-group"></i><span>Amigos</span></button>
+<button class="menu-item" onclick="goToMyProfile()"><i class="far fa-user"></i><span>Meu Perfil</span></button>
+</nav>
+</aside>
+<main class="feed-main zonne-timeline">
+<section class="zonne-welcome-strip">
+<div><span class="zonne-kicker">O TEU ESPAÇO</span><h1>O que está a acontecer?</h1><p>Ideias, momentos e pessoas num só lugar.</p></div>
+<button class="zonne-create-story" onclick="openStoryCreateOptions()" type="button"><i class="fas fa-plus"></i><span>Novo story</span></button>
+</section>
+<section class="zonne-stories-module">
+<div class="zonne-section-heading"><div><span class="zonne-kicker">MOMENTOS</span><h2>Stories</h2></div><button onclick="openStoryCreateOptions()" type="button">Ver opções <i class="fas fa-arrow-right"></i></button></div>
+<div class="stories-row" id="storiesRow">
+<div class="story-item add-story" onclick="openStoryCreateOptions()"><div class="story-circle"><div class="inner"><i class="fas fa-plus"></i></div></div><div class="story-name">O teu story</div></div>
+</div>
+</section>
+<section class="zonne-composer-card" onclick="goToCreatePost()">
+<div class="zonne-composer-top"><div class="avatar-mini" id="createPostAvatar"><div class="fallback"><i class="fas fa-user"></i></div></div><div class="zonne-composer-prompt">Partilha uma ideia com a comunidade…</div></div>
+<div class="zonne-composer-bottom">
+<span><i class="fas fa-image"></i> Fotografia</span><span><i class="fas fa-video"></i> Vídeo</span><span><i class="fas fa-waveform"></i> Áudio</span>
+<button onclick="event.stopPropagation();goToCreatePost()" type="button">Criar publicação <i class="fas fa-arrow-up-right-from-square"></i></button>
+</div>
+</section>
+<div class="zonne-feed-label"><div><span class="zonne-kicker">ATUALIZAÇÕES</span><h2>O teu feed</h2></div><span class="zonne-live-dot">Em tempo real</span></div>
+<div id="feedPosts">
+<div class="skeleton-card"><div class="sk-header"><div class="skeleton-circle"></div><div class="sk-lines"><div class="skeleton-line"></div><div class="skeleton-line"></div></div></div><div class="skeleton-line" style="width:70%;"></div><div class="skeleton-line" style="width:40%;"></div></div>
+</div>
+</main>
+</div>
+</div>
+</div>
+<!-- DESCOBRIR / PESQUISAR -->
+<div class="page search-page" id="searchPage">
+<div class="discover-heading"><div><span class="eyebrow">ZONNE</span><h2>Descobrir</h2><p>Encontre pessoas e publicações</p></div><button aria-label="Filtros" class="discover-filter" type="button"><i class="fas fa-sliders"></i></button></div>
+<div class="search-header">
+<i class="fas fa-search search-icon-left"></i>
+<input autocomplete="off" id="searchInput" placeholder="Pesquisar" type="text"/>
+<button aria-label="Pesquisa" class="search-mic" type="button"><i class="fas fa-microphone"></i></button>
+</div>
+<div aria-label="Categorias de pesquisa" class="search-tabs" role="tablist">
+<button class="search-tab active" data-tab="users" onclick="switchSearchTab('users')">Contas</button>
+<button class="search-tab" data-tab="posts" onclick="switchSearchTab('posts')">Publicações</button>
+<button class="search-tab explore-shortcut" onclick="goToExplore()">Loops <i class="fas fa-arrow-up-right-from-square"></i></button>
+</div>
+<div class="discover-section-label"><span>Resultados</span><span class="discover-hint">Pesquise no Zonne</span></div>
+<div class="search-results" id="searchResults">
+<div class="search-empty"><div class="search-empty-icon"><i class="fas fa-magnifying-glass"></i></div><h3>O que procura?</h3><p>Pesquise contas, criadores e publicações.</p></div>
+</div>
+</div>
+<!-- PÁGINA DE CRIAÇÃO -->
+<div class="page create-post-page" id="createPostPage">
+<button class="back-btn" onclick="goBack()">
+<i class="fas fa-arrow-left"></i> Voltar
+        </button>
+<div class="create-header">
+<div class="create-avatar" id="createPageAvatar">
+<div class="fallback"><i class="fas fa-user"></i></div>
+</div>
+<div class="create-user-info">
+<div class="name" id="createPageName">Usuário</div>
+<div class="username" id="createPageUsername">@usuario</div>
+</div>
+</div>
+<div class="textarea-wrapper">
+<textarea id="createPostContent" maxlength="1000" placeholder="O que você está pensando?…"></textarea>
+<div class="char-counter" id="charCounter">0 / 1000</div>
+</div>
+<div class="composer-toolbar">
+<button class="tool-btn tb-photo" onclick="document.getElementById('createImageInput').click()">
+<i class="fas fa-images"></i>
+<span class="tb-label">Fotos</span>
+</button>
+<button class="tool-btn tb-video" onclick="document.getElementById('createVideoInput').click()">
+<i class="fas fa-video"></i>
+<span class="tb-label">Vídeo</span>
+</button>
+<button class="tool-btn tb-audio" onclick="toggleAudioSelector()">
+<i class="fas fa-microphone"></i>
+<span class="tb-label">Áudio</span>
+</button>
+<button class="tool-btn tb-mention" onclick="openMentionModal()">
+<i class="fas fa-at"></i>
+<span class="tb-label">Mencionar</span>
+</button>
+</div>
+<div class="media-status" id="createMediaStatus"></div>
+<input accept="image/*" id="createImageInput" multiple="" onchange="handleFileSelect(event, 'image')" style="display:none;" type="file"/>
+<input accept="video/*" id="createVideoInput" onchange="handleFileSelect(event, 'video')" style="display:none;" type="file"/>
+<input accept="audio/*" id="createAudioInput" onchange="handleAudioFileSelect(event)" style="display:none;" type="file"/>
+<div class="preview-container" id="createPreview">
+<button class="preview-remove" onclick="removePreview()"><i class="fas fa-times"></i></button>
+<div id="previewCarousel" style="display:none;position:relative;">
+<div id="previewCarouselTrack" style="display:flex;transition:transform 0.35s ease;"></div>
+<div id="previewCarouselDots" style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5;padding:5px 10px;background:rgba(0,0,0,0.35);backdrop-filter:blur(8px);border-radius:30px;"></div>
+<div id="previewCarouselCounter" style="position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);color:#fff;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:30px;z-index:5;">1/1</div>
+</div>
+<img id="createPreviewImg" style="display:none;"/>
+<video controls="" id="createPreviewVideo" style="display:none;"></video>
+</div>
+<div class="audio-preview-box" id="audioPreviewBox">
+<div class="ap-content">
+<button class="ap-play" id="apPlayBtn" onclick="toggleAudioPreviewPlay()">
+<i class="fas fa-play"></i>
+</button>
+<div class="ap-info">
+<div class="ap-title">
+<i class="fas fa-music"></i>
+<span id="apTitle">Áudio selecionado</span>
+</div>
+<div class="ap-progress" id="apProgress" onclick="seekAudioPreview(event)">
+<div class="ap-fill" id="apFill"></div>
+</div>
+<div class="ap-time" id="apTime">0:00 / 0:00</div>
+</div>
+<button class="ap-remove" onclick="removeAudioPreview()" title="Remover áudio">
+<i class="fas fa-times"></i>
+</button>
+</div>
+</div>
+<div class="audio-selector" id="audioSelector">
+<div class="audio-options">
+<button onclick="showAudioRecorder()">
+<i class="fas fa-microphone"></i> Gravar (máx 5:00)
+                </button>
+<button onclick="document.getElementById('createAudioInput').click()">
+<i class="fas fa-folder-open"></i> Escolher arquivo
+                </button>
+</div>
+<div class="audio-recorder" id="audioRecorder">
+<div class="recorder-controls">
+<button class="record-btn" id="recordBtn" onclick="toggleRecording()">
+<i class="fas fa-microphone"></i>
+</button>
+<span class="timer" id="recordTimer">0:00</span>
+<div class="wave-visual" id="waveVisual">
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+</div>
+<div class="controls-group">
+<button disabled="" id="pauseBtn" onclick="pauseRecording()">
+<i class="fas fa-pause"></i>
+</button>
+<button disabled="" id="stopBtn" onclick="stopRecording()">
+<i class="fas fa-stop"></i>
+</button>
+</div>
+</div>
+<div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+<button class="btn-submit" onclick="confirmAudio()" style="width:auto; padding:10px 20px; font-size:14px; margin-top:0;">
+                        Usar áudio
+                    </button>
+<button onclick="cancelAudio()" style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:30px; padding:10px 20px; color:var(--text-secondary); cursor:pointer; font-family:var(--font);">
+                        Cancelar
+                    </button>
+</div>
+</div>
+</div>
+<button class="btn-submit" onclick="submitPost()">
+<i class="fas fa-paper-plane"></i> Publicar
+        </button>
+</div>
+<!-- MODAL DE MENÇÃO -->
+<div class="mention-modal" id="mentionModal" onclick="if(event.target===this) closeMentionModal()">
+<div class="mention-box">
+<div class="mention-header">
+<h3><i class="fas fa-at"></i> Mencionar amigo</h3>
+<button class="close-mention" onclick="closeMentionModal()">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<div class="mention-search">
+<i class="fas fa-search mi-icon"></i>
+<input autocomplete="off" id="mentionSearchInput" placeholder="Buscar por nome ou @username…" type="text"/>
+</div>
+<div class="mention-list" id="mentionList">
+<div class="mention-empty">
+<i class="fas fa-user-friends"></i>
+<p>Carregando amigos…</p>
+</div>
+</div>
+</div>
+</div>
+<!-- EXPLORE -->
+<div class="page explore-page" id="explorePage">
+<button class="back-btn" onclick="goBack()">
+<i class="fas fa-arrow-left"></i> Voltar
+        </button>
+<h3 style="margin-bottom:18px;font-weight:700;font-size:20px;">
+<i class="fas fa-compass" style="color:var(--accent);margin-right:10px;"></i>Explorar
+        </h3>
+<div id="exploreContent">
+<div class="loading-spinner"><i class="fas fa-spinner"></i></div>
+</div>
+</div>
+<!-- REELS -->
+<div class="reels-overlay" id="reelsOverlay">
+<div class="reels-wrapper" id="reelsWrapper"></div>
+</div>
+<!-- NOVO ESTÚDIO DE CRIAÇÃO DE STORIES -->
+<div class="story-create-overlay" id="storyCreateOverlay" onclick="if(event.target===this) closeStoryCreateOptions()">
+<section class="story-create-box story-studio">
+<header class="story-studio-header">
+<button aria-label="Fechar" class="story-studio-close" onclick="closeStoryCreateOptions()" type="button"><i class="fas fa-times"></i></button>
+<div><span class="story-studio-eyebrow">ZONNE STORIES</span><h3>Criar story</h3><p>Partilha um momento com os teus amigos</p></div>
+<div class="story-studio-avatar"><i class="fas fa-camera"></i></div>
+</header>
+<div class="story-inline-user">
+<span class="story-inline-avatar"><i class="fas fa-user"></i></span>
+<div><strong>O teu story</strong><small>Visível durante 24 horas</small></div>
+</div>
+<div class="story-composer-preview" id="storyComposerPreview" aria-hidden="true"><div class="story-composer-emoji-pattern" id="storyComposerEmojiPattern"></div><span id="storyComposerPreviewText">O teu texto vai aparecer aqui</span></div>
+<textarea class="story-inline-text" id="storyComposerText" oninput="updateStoryComposerPreview()" placeholder="O que queres partilhar?"></textarea>
+<div class="story-composer-style-controls" id="storyComposerStyleControls">
+<div class="story-composer-emoji-section">
+  <div class="story-composer-colors-head"><strong>Emojis de fundo</strong><small>Escolhe um emoji</small></div>
+  <div class="story-composer-emoji-row" id="storyComposerEmojis">
+    <button type="button" class="story-composer-emoji active" data-emoji="🌙">🌙</button><button type="button" class="story-composer-emoji" data-emoji="✨">✨</button><button type="button" class="story-composer-emoji" data-emoji="⭐">⭐</button><button type="button" class="story-composer-emoji" data-emoji="🌟">🌟</button><button type="button" class="story-composer-emoji" data-emoji="💫">💫</button><button type="button" class="story-composer-emoji" data-emoji="🔥">🔥</button><button type="button" class="story-composer-emoji" data-emoji="💖">💖</button><button type="button" class="story-composer-emoji" data-emoji="💜">💜</button><button type="button" class="story-composer-emoji" data-emoji="🌺">🌺</button><button type="button" class="story-composer-emoji" data-emoji="🌸">🌸</button><button type="button" class="story-composer-emoji" data-emoji="🌈">🌈</button><button type="button" class="story-composer-emoji" data-emoji="☀️">☀️</button><button type="button" class="story-composer-emoji" data-emoji="🌊">🌊</button><button type="button" class="story-composer-emoji" data-emoji="🍀">🍀</button><button type="button" class="story-composer-emoji" data-emoji="🎵">🎵</button><button type="button" class="story-composer-emoji" data-emoji="🎨">🎨</button><button type="button" class="story-composer-emoji" data-emoji="🍕">🍕</button><button type="button" class="story-composer-emoji" data-emoji="🍩">🍩</button>
+  </div>
+</div>
+<div class="story-composer-colors">
+  <div class="story-composer-colors-head"><strong>Fundos e gradientes</strong><small>Escolhe uma cor</small></div>
+  <div class="story-composer-color-grid" id="storyComposerColors">
+    <button type="button" class="story-composer-color active" data-color="linear-gradient(135deg,#172554,#4f46e5)" style="background:linear-gradient(135deg,#172554,#4f46e5)" aria-label="Azul"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#7c2d12,#f97316)" style="background:linear-gradient(135deg,#7c2d12,#f97316)" aria-label="Laranja"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#831843,#ec4899)" style="background:linear-gradient(135deg,#831843,#ec4899)" aria-label="Rosa"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#064e3b,#10b981)" style="background:linear-gradient(135deg,#064e3b,#10b981)" aria-label="Verde"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#581c87,#a855f7)" style="background:linear-gradient(135deg,#581c87,#a855f7)" aria-label="Violeta"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#111827,#475569)" style="background:linear-gradient(135deg,#111827,#475569)" aria-label="Cinza"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#0e7490,#22d3ee)" style="background:linear-gradient(135deg,#0e7490,#22d3ee)" aria-label="Turquesa"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#7f1d1d,#f43f5e)" style="background:linear-gradient(135deg,#7f1d1d,#f43f5e)" aria-label="Vermelho"></button>
+    <button type="button" class="story-composer-color" data-color="#111827" style="background:#111827" aria-label="Preto"></button>
+    <button type="button" class="story-composer-color" data-color="linear-gradient(135deg,#f59e0b,#f97316)" style="background:linear-gradient(135deg,#f59e0b,#f97316)" aria-label="Dourado"></button>
+  </div>
+</div>
+</div>
+<div class="story-inline-media" id="storyInlineMedia" style="display:none">
+<div class="story-inline-media-preview" id="storyMediaPreviewContent"></div>
+<button class="story-inline-remove" onclick="clearStoryInlineMedia()" type="button"><i class="fas fa-times"></i> Remover mídia</button>
+</div>
+<div class="story-inline-tools">
+<span>Adicionar ao story</span>
+<div class="story-inline-tool-buttons">
+<button onclick="document.getElementById('storyPhotoInput').click()" type="button"><i class="fas fa-image"></i><span>Fotografia</span></button>
+<button onclick="document.getElementById('storyVideoInput').click()" type="button"><i class="fas fa-video"></i><span>Vídeo</span></button>
+</div>
+</div>
+<button class="story-inline-publish" onclick="publishStoryFromComposer()" type="button"><i class="fas fa-paper-plane"></i> Publicar story</button>
+<div class="story-studio-footer"><i class="fas fa-clock"></i> O story fica disponível durante 24 horas</div>
+</section>
+<input accept="image/*" id="storyPhotoInput" onchange="handleStoryMediaFile(event, 'image')" style="display:none;" type="file"/>
+<input accept="video/*" id="storyVideoInput" onchange="handleStoryMediaFile(event, 'video')" style="display:none;" type="file"/>
+<div id="storyLegacySettings" style="display:none!important">
+<div id="storyTextColors"><div class="color-opt active" data-color="#1a1a2e"></div></div>
+<div id="storyEmojiGrid"><div class="emoji-opt active" data-emoji="🌙"></div></div>
+<div id="storyPreviewBox"><div id="previewEmojiBg"></div><div id="previewPlaceholder"></div><div id="previewText"></div></div>
+</div></div>
+<!-- STORY TEXT EDITOR -->
+<div class="story-text-editor" id="storyTextEditor" style="display:none!important">
+<div class="editor-header">
+<button onclick="closeStoryTextEditor()"><i class="fas fa-arrow-left"></i></button>
+<span class="editor-title">Story de texto</span>
+<div style="width:24px;"></div>
+</div>
+<div class="editor-body">
+<div class="story-preview-box" id="storyPreviewBox" style="background:#1a1a2e;">
+<div class="preview-emoji-bg" id="previewEmojiBg"></div>
+<div class="preview-placeholder" id="previewPlaceholder">Sua prévia aparecerá aqui…</div>
+<div class="preview-text" id="previewText" style="display:none;"></div>
+</div>
+<div class="emoji-picker-section">
+<div class="ep-label">Emojis de fundo</div>
+<div class="emoji-grid" id="storyEmojiGrid">
+<div class="emoji-opt active" data-emoji="🌙">🌙</div>
+<div class="emoji-opt" data-emoji="✨">✨</div>
+<div class="emoji-opt" data-emoji="⭐">⭐</div>
+<div class="emoji-opt" data-emoji="🌟">🌟</div>
+<div class="emoji-opt" data-emoji="💫">💫</div>
+<div class="emoji-opt" data-emoji="🔥">🔥</div>
+<div class="emoji-opt" data-emoji="💖">💖</div>
+<div class="emoji-opt" data-emoji="💜">💜</div>
+<div class="emoji-opt" data-emoji="🌺">🌺</div>
+<div class="emoji-opt" data-emoji="🌸">🌸</div>
+<div class="emoji-opt" data-emoji="🌈">🌈</div>
+<div class="emoji-opt" data-emoji="☀️">☀️</div>
+<div class="emoji-opt" data-emoji="🌊">🌊</div>
+<div class="emoji-opt" data-emoji="🍀">🍀</div>
+<div class="emoji-opt" data-emoji="🎵">🎵</div>
+<div class="emoji-opt" data-emoji="🎨">🎨</div>
+<div class="emoji-opt" data-emoji="🍕">🍕</div>
+<div class="emoji-opt" data-emoji="🍩">🍩</div>
+<div class="emoji-opt" data-emoji="⚽">⚽</div>
+<div class="emoji-opt" data-emoji="🎮">🎮</div>
+<div class="emoji-opt" data-emoji="💎">💎</div>
+<div class="emoji-opt" data-emoji="👑">👑</div>
+<div class="emoji-opt" data-emoji="🦋">🦋</div>
+<div class="emoji-opt" data-emoji="🌻">🌻</div>
+</div>
+</div>
+<div class="color-picker-section">
+<div class="cp-label">Cor de fundo</div>
+<div class="color-grid" id="storyTextColors">
+<div class="color-opt active" data-color="#1a1a2e" style="background:#1a1a2e;"></div>
+<div class="color-opt" data-color="#2d1b69" style="background:#2d1b69;"></div>
+<div class="color-opt" data-color="#1b3a5c" style="background:#1b3a5c;"></div>
+<div class="color-opt" data-color="#5c1b3a" style="background:#5c1b3a;"></div>
+<div class="color-opt" data-color="#1b5c2e" style="background:#1b5c2e;"></div>
+<div class="color-opt" data-color="linear-gradient(135deg, #ff6b6b, #feca57)" style="background:linear-gradient(135deg, #ff6b6b, #feca57);"></div>
+<div class="color-opt" data-color="linear-gradient(135deg, #48dbfb, #0abde3)" style="background:linear-gradient(135deg, #48dbfb, #0abde3);"></div>
+<div class="color-opt" data-color="linear-gradient(135deg, #ff9ff3, #f368e0)" style="background:linear-gradient(135deg, #ff9ff3, #f368e0);"></div>
+<div class="color-opt" data-color="linear-gradient(135deg, #feca57, #ff9f43)" style="background:linear-gradient(135deg, #feca57, #ff9f43);"></div>
+<div class="color-opt" data-color="linear-gradient(135deg, #55efc4, #00b894)" style="background:linear-gradient(135deg, #55efc4, #00b894);"></div>
+<div class="color-opt" data-color="linear-gradient(135deg, #fd79a8, #e17055)" style="background:linear-gradient(135deg, #fd79a8, #e17055);"></div>
+<div class="color-opt" data-color="#000000" style="background:#000000;"></div>
+</div>
+</div>
+<textarea id="storyTextContent" oninput="updateStoryPreview()" placeholder="Digite seu story…"></textarea>
+<button class="btn-publish-story" onclick="publishStoryText()">Publicar Story</button>
+</div>
+</div>
+<!-- STORY MEDIA PREVIEW -->
+<div class="story-media-preview" id="storyMediaPreview" style="display:none!important">
+<div class="preview-header">
+<button onclick="closeStoryMediaPreview()"><i class="fas fa-arrow-left"></i></button>
+<span class="preview-title">Prévia</span>
+<div style="width:24px;"></div>
+</div>
+<div class="preview-media" id="storyMediaPreviewContent"></div>
+<div class="preview-caption">
+<textarea id="storyMediaCaption" placeholder="Adicione uma legenda…"></textarea>
+<button class="btn-publish-media" onclick="publishStoryMedia()">Publicar</button>
+</div>
+</div>
+<!-- VISUALIZADOR IMERSIVO DE FOTOGRAFIAS -->
+<div aria-hidden="true" class="post-media-viewer" id="postMediaViewer">
+<button aria-label="Fechar" class="pmv-close" onclick="closePostMediaViewer()" type="button"><i class="fas fa-times"></i></button>
+<div class="pmv-stage"><img alt="Fotografia da publicação" id="postMediaViewerImage" src=""/></div>
+<div class="pmv-actions">
+<button class="pmv-action pmv-like" id="pmvLikeBtn" type="button"><i class="far fa-heart"></i><span>Gostar</span><b class="pmv-count" id="pmvLikeCount">0</b></button>
+<button class="pmv-action" id="pmvCommentBtn" type="button"><i class="far fa-comment"></i><span>Comentar</span><b class="pmv-count" id="pmvCommentCount">0</b></button>
+<button class="pmv-action" id="pmvShareBtn" type="button"><i class="fas fa-share-alt"></i><span>Partilhar</span></button>
+</div>
+</div>
+<!-- USER CARD -->
+<div class="user-card-overlay" id="userCardOverlay" onclick="if(event.target===this) closeUserCard()">
+<div class="user-card" id="userCardContent"></div>
+</div>
+<!-- STORY FULLSCREEN -->
+<div class="story-fullscreen" id="storyFullscreen">
+<div class="story-container" id="storyFullContainer">
+<div class="story-progress" id="storyProgress"></div>
+<div class="story-header">
+<div class="s-avatar" id="storyAvatar">
+<div class="fallback">U</div>
+</div>
+<span class="s-name" id="storyName">Usuário</span>
+<span class="s-time" id="storyTime">agora</span>
+<button class="s-delete" id="storyDeleteBtn" onclick="deleteCurrentStory()" style="display:none;">
+<i class="fas fa-trash"></i>
+</button>
+<button class="s-close" onclick="closeStoryFullscreen()">×</button>
+</div>
+<div class="story-body" id="storyBody">
+<div class="story-nav prev" onclick="prevStory()">
+<i class="fas fa-chevron-left"></i>
+</div>
+<div class="story-nav next" onclick="nextStory()">
+<i class="fas fa-chevron-right"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- NAVEGAÇÃO INFERIOR -->
+<nav aria-label="Navegação principal" class="bottom-nav">
+<button class="nav-item active" onclick="goToFeed()"><div class="nav-icon"><i class="fas fa-house"></i></div><span>Início</span></button>
+<button class="nav-item" onclick="goToSearch()"><div class="nav-icon"><i class="fas fa-magnifying-glass"></i></div><span>Buscar</span></button>
+<button class="nav-item nav-create" onclick="goToCreatePost()"><div class="nav-icon"><div class="plus-circle"><i class="fas fa-plus"></i></div></div><span>Criar</span></button>
+<button class="nav-item" onclick="goToExplore()"><div class="nav-icon"><i class="fas fa-clapperboard"></i></div><span>Loops</span></button>
+<button class="nav-item nav-profile-item" id="navProfile" onclick="goToMyProfile()"><div class="nav-icon nav-profile-avatar" id="navProfileAvatar"><span class="nav-profile-fallback"><i class="far fa-user"></i></span><span class="badge-nav" id="profileBadge" style="display:none;">0</span></div><span>Perfil</span></button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/Config/supabase.js"></script>
+<script src="assets/JS/feed.js"></script>
+</body>
+</html>

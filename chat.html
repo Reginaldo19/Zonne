@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#eff6ff" />
+    <title>Zonne · Chat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/CSS/chat.css">
+</head>
+<body>
+
+    <!-- ===== TOP BAR ===== -->
+    <header class="top-bar">
+        <div class="left">
+            <button class="back-btn" onclick="goBackToFeed()" title="Voltar">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="logo" onclick="goBackToFeed()">
+                <i class="fas fa-comments"></i>
+                <span>Zonne</span>
+            </div>
+        </div>
+        <div class="center">Chats</div>
+        <div class="right">
+            <button class="icon-btn" onclick="window.location.href='notificacoes.html'">
+                <i class="fas fa-search"></i>
+            </button>
+            <div class="avatar-mini" id="userAvatar" onclick="window.location.href='perfil.html'">
+                <div class="fallback"><i class="fas fa-user"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== TOASTS ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== CONFIRM ===== -->
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <h3 id="confirmTitle">Confirmar</h3>
+            <p id="confirmMessage">Tem certeza?</p>
+            <div class="confirm-actions">
+                <button class="btn-cancel" id="confirmCancel">Cancelar</button>
+                <button class="btn-confirm" id="confirmOk">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MEDIA VIEWER EM TELA INTEIRA ===== -->
+    <div class="media-viewer-overlay" id="mediaViewerOverlay" onclick="closeMediaViewer()">
+        <div class="media-viewer-top-bar" onclick="event.stopPropagation()">
+            <div style="color:#e0f2fe;font-size:14px;font-weight:600;" id="mediaViewerTitle">Visualização</div>
+            <div class="media-viewer-top-actions">
+                <a class="media-viewer-btn" id="mediaViewerDownload" download title="Baixar arquivo">
+                    <i class="fas fa-download"></i>
+                </a>
+                <button class="media-viewer-btn" onclick="closeMediaViewer()" title="Fechar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="media-viewer-content" id="mediaViewerContent" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- ===== STORY VIEWER ===== -->
+    <div class="story-overlay" id="storyOverlay">
+        <div class="story-container">
+            <div class="story-progress" id="storyProgress"></div>
+            <div class="story-header">
+                <div class="s-avatar" id="storyAvatar"><div class="fallback">U</div></div>
+                <div class="s-info">
+                    <span class="s-name" id="storyName">Usuário</span>
+                    <span class="s-time" id="storyTime">agora</span>
+                </div>
+                <button class="s-close" onclick="closeStoryViewer()">&times;</button>
+            </div>
+            <div class="story-body" id="storyBody">
+                <div class="story-nav prev" onclick="event.stopPropagation();prevStory()"></div>
+                <div class="story-nav next" onclick="event.stopPropagation();nextStory()"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== APP CONTAINER ===== -->
+    <div class="app-container">
+
+        <!-- ===== CHAT LIST PANEL ===== -->
+        <div class="chat-list-panel" id="chatListPanel">
+            <div class="chat-list-header">
+                <h2><span id="listTitle">Conversas</span> <span class="chat-count" id="chatCount">0</span></h2>
+            </div>
+            <div class="chat-tabs">
+                <div class="tab active" data-tab="all" onclick="switchTab('all')">Todas</div>
+                <div class="tab" data-tab="unread" onclick="switchTab('unread')">Não lidas</div>
+                <div class="tab" data-tab="stories" onclick="switchTab('stories')">Stories</div>
+            </div>
+            <div class="chat-list-search" id="searchWrap">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="chatSearch" placeholder="Pesquisar conversas..." />
+                </div>
+            </div>
+            <div id="chatList">
+                <div class="loading-spinner"><i class="fas fa-spinner"></i></div>
+            </div>
+        </div>
+
+        <!-- ===== CHAT VIEW PANEL ===== -->
+        <div class="chat-view-panel" id="chatViewPanel">
+            <div class="chat-view-header">
+                <button class="back-to-list" onclick="closeChatView()"><i class="fas fa-arrow-left"></i></button>
+                <div class="cv-avatar" id="cvAvatar" onclick="openInfoScreen()">
+                    <div class="fallback">U</div>
+                </div>
+                <div class="cv-info" onclick="openInfoScreen()">
+                    <div class="cv-name" id="cvName">Selecione uma conversa</div>
+                    <div class="cv-members" id="cvMembers"></div>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="empty-chat-state">
+                    <i class="fas fa-comment-dots"></i>
+                    <h3>Nenhuma mensagem ainda</h3>
+                    <p>Selecione uma conversa ou inicie uma nova</p>
+                    <button class="btn-start-chat" onclick="openNewChat()">
+                        <i class="fas fa-plus"></i> Iniciar conversa
+                    </button>
+                </div>
+            </div>
+
+            <div class="info-screen" id="infoScreen">
+                <div class="info-header">
+                    <button class="back-btn-info" onclick="closeInfoScreen()"><i class="fas fa-arrow-left"></i></button>
+                    <h2>Informações</h2>
+                </div>
+                <div id="infoScreenContent"></div>
+            </div>
+
+            <div class="add-friends-screen" id="addFriendsScreen">
+                <div class="af-header">
+                    <button class="back-btn-add" onclick="closeAddFriends()"><i class="fas fa-arrow-left"></i></button>
+                    <h2>Adicionar amigos</h2>
+                </div>
+                <div class="af-list" id="addFriendsList">
+                    <div class="af-empty">Carregando amigos...</div>
+                </div>
+            </div>
+
+            <div class="chat-input-area show-placeholder" id="chatInputArea">
+                <div class="media-preview" id="mediaPreview"></div>
+                <div class="no-chat-message">Selecione uma conversa para enviar mensagens (arquivos até 10 MB)</div>
+                <div class="chat-input-row">
+                    <div class="input-wrapper" id="inputWrapper">
+                        <textarea id="chatInput" rows="1" placeholder="Digite uma mensagem..." disabled></textarea>
+                        <div class="audio-recorder-view" id="audioRecorderView">
+                            <canvas id="audioWaveCanvas"></canvas>
+                            <span class="recorder-timer" id="recorderTimer">0:00</span>
+                            <div class="recorder-controls">
+                                <button id="recorderPause" title="Pausar" class="recording"><i class="fas fa-pause"></i></button>
+                                <button id="recorderStop" title="Parar"><i class="fas fa-stop"></i></button>
+                                <button id="recorderCancel" title="Cancelar" class="recorder-cancel"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                        <button class="attach-btn" id="attachBtn" title="Anexar foto, vídeo ou arquivo (até 10 MB)" onclick="document.getElementById('chatFileInput').click()">
+                            <i class="fas fa-paperclip"></i>
+                            <input type="file" id="chatFileInput" accept="image/*,video/*,*/*" multiple style="display:none;" />
+                        </button>
+                        <button class="audio-record-btn" id="audioRecordBtn" title="Gravar áudio" onclick="toggleChatAudioRecording()">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FAB ===== -->
+    <div class="fab-container" id="fabContainer">
+        <button class="fab-main" id="fabMain">
+            <span class="fab-pulse"></span>
+            <i class="fas fa-comment-dots"></i>
+        </button>
+    </div>
+
+    <!-- ===== FAB MENU ===== -->
+    <div class="fab-menu-overlay" id="fabMenu">
+        <div class="menu-backdrop" onclick="closeFabMenu()"></div>
+        <div class="menu-sheet">
+            <div class="menu-handle"></div>
+            <div class="menu-title">Nova conversa</div>
+            <div class="menu-item" onclick="openNewChat()">
+                <div class="menu-icon"><i class="fas fa-user-plus"></i></div>
+                <div class="menu-text">
+                    <div class="menu-label">Nova mensagem</div>
+                    <div class="menu-desc">Iniciar conversa com um amigo</div>
+                </div>
+                <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div class="menu-item" onclick="openCreateGroup()">
+                <div class="menu-icon"><i class="fas fa-users"></i></div>
+                <div class="menu-text">
+                    <div class="menu-label">Criar grupo</div>
+                    <div class="menu-desc">Adicione um nome, foto e membros</div>
+                </div>
+                <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAIS ===== -->
+    <div class="inline-modal" id="newChatModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus" style="color:var(--accent);margin-right:8px;"></i>Nova mensagem</h3>
+                <button onclick="closeModal('newChatModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Selecione um amigo</label>
+                <div class="member-selector" id="newChatFriendList">
+                    <div style="text-align:center;padding:16px;color:var(--text-secondary);font-size:14px;">Carregando...</div>
+                </div>
+            </div>
+            <button class="btn-submit-modal" id="newChatBtn" disabled onclick="startNewChat()">
+                <i class="fas fa-comment"></i> Iniciar conversa
+            </button>
+        </div>
+    </div>
+
+    <div class="inline-modal" id="createGroupModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-users" style="color:var(--accent);margin-right:8px;"></i>Criar grupo</h3>
+                <button onclick="closeModal('createGroupModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Foto do grupo</label>
+                <div class="avatar-upload-row">
+                    <div class="avatar-preview-small" id="groupAvatarPreview">
+                        <div class="fallback"><i class="fas fa-users"></i></div>
+                    </div>
+                    <button class="upload-btn" onclick="document.getElementById('groupAvatarInput').click()">
+                        <i class="fas fa-camera"></i> Escolher foto
+                    </button>
+                    <input type="file" id="groupAvatarInput" accept="image/*" style="display:none;" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Nome do grupo *</label>
+                <input type="text" id="groupNameInput" placeholder="Ex: Equipe Zonne" maxlength="40" />
+                <div class="helper">Máximo 40 caracteres</div>
+            </div>
+            <div class="form-group">
+                <label>Descrição</label>
+                <textarea id="groupDescInput" placeholder="O que o grupo faz? (opcional)" maxlength="200"></textarea>
+                <div class="helper">Máximo 200 caracteres</div>
+            </div>
+            <div class="form-group">
+                <label>Adicionar membros (mínimo 1) *</label>
+                <div class="member-selector" id="groupMemberList">
+                    <div style="text-align:center;padding:16px;color:var(--text-secondary);font-size:14px;">Carregando amigos...</div>
+                </div>
+                <div class="selected-count" id="groupSelectedCount">0 membros selecionados</div>
+            </div>
+            <button class="btn-submit-modal" id="createGroupBtn" onclick="submitCreateGroup()">
+                <i class="fas fa-users"></i> Criar grupo
+            </button>
+        </div>
+    </div>
+
+    <div class="inline-modal" id="editGroupModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit" style="color:var(--accent);margin-right:8px;"></i>Editar grupo</h3>
+                <button onclick="closeModal('editGroupModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Foto do grupo</label>
+                <div class="avatar-upload-row">
+                    <div class="avatar-preview-small" id="editGroupAvatarPreview">
+                        <div class="fallback"><i class="fas fa-users"></i></div>
+                    </div>
+                    <button class="upload-btn" onclick="document.getElementById('editGroupAvatarInput').click()">
+                        <i class="fas fa-camera"></i> Alterar foto
+                    </button>
+                    <input type="file" id="editGroupAvatarInput" accept="image/*" style="display:none;" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Nome do grupo *</label>
+                <input type="text" id="editGroupNameInput" placeholder="Nome do grupo" maxlength="40" />
+            </div>
+            <div class="form-group">
+                <label>Descrição</label>
+                <textarea id="editGroupDescInput" placeholder="Descrição do grupo" maxlength="200"></textarea>
+            </div>
+            <div class="form-group">
+                <div class="perm-toggle">
+                    <div class="toggle-switch" id="editOnlyAdminsToggle" onclick="toggleOnlyAdminsSwitch()">
+                        <div class="toggle-knob"></div>
+                    </div>
+                    <span class="toggle-label">Apenas administradores podem enviar mensagens</span>
+                </div>
+                <div class="perm-toggle">
+                    <div class="toggle-switch" id="editMembersAddToggle" onclick="toggleMembersAddSwitch()">
+                        <div class="toggle-knob"></div>
+                    </div>
+                    <span class="toggle-label">Membros podem adicionar amigos</span>
+                </div>
+            </div>
+            <button class="btn-submit-modal" id="editGroupBtn" onclick="submitEditGroup()">
+                <i class="fas fa-save"></i> Salvar alterações
+            </button>
+        </div>
+    </div>
+
+    <div class="inline-modal" id="editMessageModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit" style="color:var(--accent);margin-right:8px;"></i>Editar mensagem</h3>
+                <button onclick="closeModal('editMessageModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Nova mensagem</label>
+                <textarea id="editMessageInput" rows="3" placeholder="Digite o novo texto..."></textarea>
+            </div>
+            <button class="btn-submit-modal" id="editMessageBtn" onclick="submitEditMessage()">
+                <i class="fas fa-save"></i> Salvar
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/Config/supabase.js"></script>
+    <script src="assets/JS/chat.js"></script>
+</body>
+</html>
