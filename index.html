@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zonne - Em Atualização</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f4f8ff;
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --border-subtle: rgba(191, 219, 254, 0.7);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #2563eb;
+            --accent-dark: #1d4ed8;
+            --accent-light: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Luzes de fundo azuis (iguais às do feed) */
+        .bg-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-glow-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(59, 130, 246, 0.18);
+            top: -120px;
+            left: -120px;
+            animation: float 8s ease-in-out infinite;
+        }
+        .bg-glow-2 {
+            width: 350px;
+            height: 350px;
+            background: rgba(14, 165, 233, 0.15);
+            bottom: -100px;
+            right: -100px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        .bg-glow-3 {
+            width: 250px;
+            height: 250px;
+            background: rgba(99, 102, 241, 0.12);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse-glow 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 20px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+        }
+
+        /* Cartão principal */
+        .maintenance-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-card);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 32px;
+            padding: 48px 32px 40px;
+            text-align: center;
+            box-shadow:
+                0 20px 60px -20px rgba(37, 99, 235, 0.25),
+                0 4px 20px -4px rgba(37, 99, 235, 0.08);
+            animation: cardEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardEnter {
+            from { opacity: 0; transform: translateY(24px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Logo animada */
+        .logo-wrapper {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 28px;
+        }
+
+        .logo-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 32px;
+            border: 2px dashed rgba(37, 99, 235, 0.25);
+            animation: rotate 12s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 16px 40px -8px rgba(37, 99, 235, 0.45);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        /* Status dot */
+        .status-dot {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #f59e0b;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.5);
+            animation: dotBlink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes dotBlink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.85); }
+        }
+
+        /* Texto */
+        .title {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .title .highlight {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 32px;
+            max-width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Barra de progresso animada */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 100px;
+            overflow: hidden;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 40%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 100px;
+            animation: progressMove 2.5s ease-in-out infinite;
+            box-shadow: 0 0 12px rgba(37, 99, 235, 0.5);
+        }
+
+        @keyframes progressMove {
+            0% { transform: translateX(-100%); width: 40%; }
+            50% { width: 60%; }
+            100% { transform: translateX(350%); width: 40%; }
+        }
+
+        /* Cards de info */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .info-item {
+            background: rgba(37, 99, 235, 0.06);
+            border: 1px solid rgba(37, 99, 235, 0.12);
+            border-radius: 16px;
+            padding: 16px 8px;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .info-item:hover {
+            transform: translateY(-3px);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .info-item i {
+            font-size: 20px;
+            color: var(--accent);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .info-item .info-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .info-item .info-value {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 2px;
+        }
+
+        /* Rodapé */
+        .footer-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding-top: 24px;
+            border-top: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        .footer-note i {
+            color: var(--accent);
+            font-size: 13px;
+        }
+
+        .footer-note .dot-sep {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        /* Responsividade */
+        @media (max-width: 480px) {
+            .maintenance-card {
+                padding: 40px 24px 32px;
+                border-radius: 28px;
+            }
+            .logo-wrapper, .logo {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+                border-radius: 24px;
+            }
+            .title {
+                font-size: 22px;
+            }
+            .description {
+                font-size: 14px;
+            }
+            .info-grid {
+                gap: 8px;
+            }
+            .info-item {
+                padding: 12px 6px;
+            }
+            .info-item .info-value {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Luzes de fundo -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Cartão Principal -->
+    <main class="maintenance-card">
+        
+        <!-- Logo com anel rotativo -->
+        <div class="logo-wrapper">
+            <div class="logo-ring"></div>
+            <div class="logo">Z</div>
+            <div class="status-dot"></div>
+        </div>
+
+        <!-- Título -->
+        <h1 class="title">
+            Estamos a <span class="highlight">melhorar</span><br>
+            a tua experiência
+        </h1>
+
+        <!-- Descrição -->
+        <p class="description">
+            O Zonne está em atualização. Estamos a preparar novidades incríveis para ti — voltamos em breve, mais rápido e mais bonito do que nunca.
+        </p>
+
+        <!-- Barra de progresso -->
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+
+        <!-- Cards de info -->
+        <div class="info-grid">
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <div class="info-label">Previsão</div>
+                <div class="info-value">Em breve</div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-rocket"></i>
+                <div class="info-label">Novidades</div>
+                <div class="info-value">A caminho</div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-shield-halved"></i>
+                <div class="info-label">Dados</div>
+                <div class="info-value">Seguros</div>
+            </div>
+        </div>
+
+        <!-- Rodapé -->
+        <div class="footer-note">
+            <i class="fas fa-heart"></i>
+            <span>Feito com carinho pela equipa Zonne</span>
+            <span class="dot-sep"></span>
+            <span>© 2026</span>
+        </div>
+
+    </main>
+
+</body>
+</html>
