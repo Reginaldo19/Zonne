@@ -111,6 +111,20 @@
                         <i class="fas fa-chevron-right text-xs text-slate-400 group-hover:translate-x-1 transition-transform"></i>
                     </button>
 
+                    <!-- Item: Notificações Push -->
+                    <button onclick="togglePushNotifications()" id="pushNotifItem" class="w-full p-4 flex items-center gap-4 hover:bg-blue-50/60 transition-colors text-left group">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-semibold text-[15px] text-slate-800">Notificações Push</div>
+                            <div class="text-xs text-slate-500 truncate" id="pushNotifStatus">Toque para ativar notificações neste dispositivo</div>
+                        </div>
+                        <span id="pushNotifToggle" class="relative inline-flex items-center h-6 w-11 rounded-full bg-slate-200 transition-colors duration-300 shrink-0">
+                            <span class="inline-block w-5 h-5 rounded-full bg-white shadow transform transition-transform duration-300 translate-x-0.5"></span>
+                        </span>
+                    </button>
+
                     <!-- Item: Conta e Segurança -->
                     <button onclick="openScreen('screen-security')" class="w-full p-4 flex items-center gap-4 hover:bg-blue-50/60 transition-colors text-left group">
                         <div class="w-11 h-11 rounded-2xl bg-sky-500/10 text-sky-600 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">

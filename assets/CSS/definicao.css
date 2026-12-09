@@ -1,4 +1,4 @@
-        :root {
+:root {
             --bg-main: #f4f8ff;
             --bg-card: rgba(255, 255, 255, 0.92);
             --bg-glass: rgba(255, 255, 255, 0.85);
@@ -157,4 +157,58 @@
         .swal2-popup {
             border-radius: 24px !important;
             font-family: 'Inter', sans-serif !important;
+        }
+
+        /* ============================================================
+           TOGGLE DE NOTIFICAÇÕES PUSH
+           ============================================================ */
+        #pushNotifToggle {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 44px;
+            height: 24px;
+            border-radius: 9999px;
+            background-color: #e2e8f0;
+            flex-shrink: 0;
+            transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #pushNotifToggle > span {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+            transform: translateX(2px);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Estado ativado */
+        #pushNotifItem.push-active #pushNotifToggle {
+            background-color: #10b981;
+        }
+
+        #pushNotifItem.push-active #pushNotifToggle > span {
+            transform: translateX(22px);
+        }
+
+        /* Feedback suave ao tocar */
+        #pushNotifItem:active #pushNotifToggle > span {
+            width: 24px;
+        }
+        #pushNotifItem.push-active:active #pushNotifToggle > span {
+            width: 24px;
+            transform: translateX(18px);
+        }
+
+        /* Estado do texto de status */
+        #pushNotifStatus {
+            transition: color 0.25s ease;
+        }
+
+        #pushNotifItem.push-active #pushNotifStatus {
+            color: #059669;
+            font-weight: 500;
         }

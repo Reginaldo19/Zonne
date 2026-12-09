@@ -1030,6 +1030,112 @@
                     badge.textContent = data.length > 9 ? '9+' : data.length;
                 }
             }
+            
+                        // ============================================================
+            // NOTIFICAÇÕES PUSH (PERMISSÃO DO NAVEGADOR)
+            // ============================================================
+            const PUSH_PREF_STORAGE_KEY = 'zonne_push_enabled';
+            
+            function isPushSupported() {
+                return typeof window !== 'undefined' &&
+                    'Notification' in window &&
+                    'serviceWorker' in navigator;
+            }
+            
+            function getPushPreference() {
+                try {
+                    return localStorage.getItem(PUSH_PREF_STORAGE_KEY) === 'true';
+                } catch (_) {
+                    return false;
+                }
+            }
+            
+            function setPushPreference(value) {
+                try {
+                    localStorage.setItem(PUSH_PREF_STORAGE_KEY, value ? 'true' : 'false');
+                } catch (_) { /* silencioso */ }
+            }
+            
+            function updatePushNotifUI() {
+                const item = document.getElementById('pushNotifItem');
+                const status = document.getElementById('pushNotifStatus');
+                if (!item || !status) return;
+                
+                const supported = isPushSupported();
+                
+                if (!supported) {
+                    item.classList.remove('push-active');
+                    item.style.opacity = '0.55';
+                    item.style.pointerEvents = 'none';
+                    status.textContent = 'Notificações não suportadas neste navegador';
+                    status.classList.remove('text-emerald-600');
+                    status.classList.add('text-slate-500');
+                    return;
+                }
+                
+                item.style.opacity = '';
+                item.style.pointerEvents = '';
+                
+                const permission = Notification.permission;
+                const prefEnabled = getPushPreference();
+                const isActive = permission === 'granted' && prefEnabled;
+                
+                item.classList.toggle('push-active', isActive);
+                
+                if (permission === 'denied') {
+                    status.textContent = 'Notificações bloqueadas — ative nas configurações do navegador';
+                    status.classList.remove('text-emerald-600');
+                    status.classList.add('text-rose-500');
+                } else if (isActive) {
+                    status.textContent = 'Notificações ativadas neste dispositivo';
+                    status.classList.remove('text-slate-500');
+                    status.classList.add('text-emerald-600');
+                } else if (permission === 'granted' && !prefEnabled) {
+                    status.textContent = 'Permissão concedida — toque para ativar';
+                    status.classList.remove('text-emerald-600');
+                    status.classList.add('text-slate-500');
+                } else {
+                    status.textContent = 'Toque para ativar notificações neste dispositivo';
+                    status.classList.remove('text-emerald-600', 'text-rose-500');
+                    status.classList.add('text-slate-500');
+                }
+            }
+
+window.togglePushNotifications = async function() {
+    try {
+        // Chama a função do ficheiro push.js que criaste
+        const ativou = await window.ZonnePush.toggle();
+        
+        const item = document.getElementById('pushNotifItem');
+        const status = document.getElementById('pushNotifStatus');
+        
+        if (ativou) {
+            item.classList.add('push-active');
+            status.textContent = 'Notificações ativadas neste dispositivo';
+            status.classList.add('text-emerald-600');
+            status.classList.remove('text-slate-500');
+        } else {
+            item.classList.remove('push-active');
+            status.textContent = 'Toque para ativar notificações neste dispositivo';
+            status.classList.remove('text-emerald-600');
+            status.classList.add('text-slate-500');
+        }
+    } catch (e) {
+        if (e.message === 'BLOQUEADO') {
+            Swal.fire('Bloqueado', 'Permita notificações nas configurações do seu navegador.', 'warning');
+        } else {
+            Swal.fire('Aviso', 'Permissão não concedida.', 'info');
+        }
+    }
+};
+
+            // Sincroniza a UI ao carregar a página
+            document.addEventListener('DOMContentLoaded', updatePushNotifUI);
+            
+            // (Opcional) Re-sincroniza quando o usuário voltar à aba
+            document.addEventListener('visibilitychange', function() {
+                if (document.visibilityState === 'visible') updatePushNotifUI();
+            });
 
             document.addEventListener('DOMContentLoaded', init);
         })();
