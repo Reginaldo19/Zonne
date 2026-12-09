@@ -6,7 +6,6 @@
     async function init() {
         if (!('serviceWorker' in navigator)) return;
         try {
-            // Regista o ficheiro físico /sw.js, eliminando o erro do Blob
             swRegistration = await navigator.serviceWorker.register('/sw.js');
         } catch (e) {
             console.error("Erro ao registar SW:", e);
@@ -55,6 +54,14 @@
         }
     }
 
+    // AQUI ESTÁ A FUNÇÃO QUE FALTAVA
+    async function send({ target_user_id, title, body, image, video, avatar, url }) {
+        if (!db) db = window.supabaseClient || window.supabase;
+        await db.functions.invoke('send-push', {
+            body: { target_user_id, title, body, image, video, avatar, url }
+        });
+    }
+
     function urlBase64ToUint8Array(base64String) {
         const padding = '='.repeat((4 - base64String.length % 4) % 4);
         const base64 = (base64String + padding).replace(/\-/g, '+').replace(/_/g, '/');
@@ -64,7 +71,9 @@
         return arr;
     }
 
-    window.ZonnePush = { toggle };
+    // Exporta as duas funções para o window
+    window.ZonnePush = { toggle, send };
+    
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();
