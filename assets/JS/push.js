@@ -6,7 +6,7 @@
     async function init() {
         if (!('serviceWorker' in navigator)) return;
         try {
-            // Regista o ficheiro real que acabámos de criar!
+            // Regista o ficheiro físico /sw.js, eliminando o erro do Blob
             swRegistration = await navigator.serviceWorker.register('/sw.js');
         } catch (e) {
             console.error("Erro ao registar SW:", e);
@@ -26,7 +26,6 @@
                 return false;
             } else {
                 if (Notification.permission === 'denied') throw new Error('BLOQUEADO');
-                
                 if (Notification.permission === 'default') {
                     const perm = await Notification.requestPermission();
                     if (perm !== 'granted') throw new Error('NEGADO');
@@ -66,7 +65,6 @@
     }
 
     window.ZonnePush = { toggle };
-    
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();
