@@ -1283,50 +1283,56 @@
             // ============================================================
             // LIKE (SIMPLES)
             // ============================================================
+            // ============================================================
+            // LIKE (SIMPLES)
+            // ============================================================
             window.toggleLike = async function(postId) {
                 if (!currentUser) return;
-
+                
                 const btn = document.querySelector('.like-btn[data-post-id="' + postId + '"]');
                 const countSpan = document.getElementById('like-count-' + postId);
                 let count = parseInt(countSpan ? countSpan.textContent : '0') || 0;
-
+                
                 try {
                     if (userLikes.has(postId)) {
+                        // --- DESCURTIR ---
                         const { data } = await supabase
                             .from('likes')
                             .select('id')
                             .eq('post_id', postId)
                             .eq('user_id', currentUser.id)
                             .maybeSingle();
-
+                        
                         if (data) await supabase.from('likes').delete().eq('id', data.id);
-
+                        
                         userLikes.delete(postId);
-
+                        
                         if (btn) {
                             btn.classList.remove('liked');
                             btn.innerHTML = '<i class="far fa-heart"></i><span class="count-badge" id="like-count-' + postId + '">' + Math.max(0, count - 1) + '</span>';
                         }
-
+                        
                         const post = posts.find(p => p.id === postId);
                         if (post) post.likes_count = Math.max(0, count - 1);
                     } else {
+                        // --- CURTIR ---
                         await supabase.from('likes').insert({
                             post_id: postId,
                             user_id: currentUser.id
                         });
-
+                        
                         userLikes.add(postId);
-
+                        
                         if (btn) {
                             btn.classList.add('liked');
                             btn.innerHTML = '<i class="fas fa-heart"></i><span class="count-badge" id="like-count-' + postId + '">' + (count + 1) + '</span>';
                         }
-
+                        
                         const post = posts.find(p => p.id === postId);
                         if (post) post.likes_count = count + 1;
-
+                        
                         if (post && post.user_id !== currentUser.id) {
+                            // Insere na tabela de notificações do app (para o sino)
                             await supabase.from('notifications').insert({
                                 user_id: post.user_id,
                                 sender_id: currentUser.id,
@@ -1336,7 +1342,10 @@
                                 read: false,
                                 created_at: new Date().toISOString()
                             });
-
+                            
+                            // 🔔 DISPARA O PUSH PARA O TELEMÓVEL
+                            window.ZonneNotif.curtir(post.user_id, currentProfile, post);
+                            
                             await updateAllBadges();
                         }
                     }
@@ -1344,7 +1353,6 @@
                     console.error('Erro ao curtir:', e);
                 }
             };
-
             // ============================================================
             // POSTS EVENTS
             // ============================================================
@@ -1838,22 +1846,24 @@
             window.toggleFollowCard = async function(userId) {
                 const btn = document.querySelector('.btn-follow');
                 if (!btn) return;
-
+                
                 try {
                     const isFollowing = btn.classList.contains('following');
-
+                    
                     if (isFollowing) {
+                        // Deixar de seguir
                         await supabase.from('friends').delete().eq('user_id', currentUser.id).eq('friend_id', userId);
                         btn.classList.remove('following');
                         btn.innerHTML = '<i class="fas fa-plus"></i> Seguir';
                     } else {
+                        // Seguir
                         await supabase.from('friends').insert({
                             user_id: currentUser.id,
                             friend_id: userId
                         });
                         btn.classList.add('following');
                         btn.innerHTML = '<i class="fas fa-check"></i> Seguindo';
-
+                        
                         await supabase.from('notifications').insert({
                             user_id: userId,
                             sender_id: currentUser.id,
@@ -1863,10 +1873,13 @@
                             read: false,
                             created_at: new Date().toISOString()
                         });
-
+                        
+                        // 🔔 DISPARA O PUSH DE SEGUIDOR
+                        window.ZonneNotif.seguir(userId, currentProfile);
+                        
                         await updateAllBadges();
                     }
-
+                    
                     const followersSpan = document.getElementById('followersCount');
                     if (followersSpan) {
                         let current = parseInt(followersSpan.textContent) || 0;
@@ -1876,7 +1889,6 @@
                     console.error(e);
                 }
             };
-
             // ============================================================
             // STORIES
             // ============================================================

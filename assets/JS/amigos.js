@@ -698,22 +698,25 @@
                 .from('friend_requests')
                 .update({ status: 'accepted' })
                 .eq('id', rid);
-
+            
             await supabase
                 .from('friends')
                 .insert([
                     { user_id: currentUser.id, friend_id: sid },
                     { user_id: sid, friend_id: currentUser.id }
                 ]);
-
+            
+            // 🔔 DISPARA O PUSH DE AMIZADE ACEITE
+            window.ZonneNotif.aceitarAmizade(sid, currentProfile);
+            
             await loadFriendRequests();
             await loadFriends();
             await loadMutualsBulk([...friends.map(f => f.id), ...discoverUsers.map(u => u.id)]);
-
+            
             renderFriends();
             renderRequests();
             updateAllCounters();
-
+            
             showToast('Vocês agora são amigos!', 'success');
         } catch (e) {
             if (btn) btn.disabled = false;

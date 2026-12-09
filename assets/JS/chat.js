@@ -1729,6 +1729,9 @@
             // ============================================================
             // ENVIAR MENSAGEM
             // ============================================================
+            // ============================================================
+            // ENVIAR MENSAGEM
+            // ============================================================
             window.sendMessage = async function() {
                 if (!currentChatId) {
                     showToast('Selecione uma conversa primeiro.', 'warning');
@@ -1745,16 +1748,16 @@
                 const content = input.value.trim();
                 const mediaFiles = chatMediaFiles.slice();
                 if (!content && mediaFiles.length === 0) return;
-
+                
                 const btn = document.getElementById('sendBtn');
                 btn.disabled = true;
-
+                
                 try {
                     if (isPreviewMode) {
                         const nowIso = new Date().toISOString();
                         const primaryMedia = mediaFiles.length > 0 ? mediaFiles[0] : null;
                         const extraMedia = mediaFiles.length > 1 ? mediaFiles.slice(1) : [];
-
+                        
                         if (primaryMedia) {
                             const combinedMsg = {
                                 id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
@@ -1785,7 +1788,7 @@
                             messages.push(textMsg);
                             updateChatLastMessage(currentChatId, textMsg);
                         }
-
+                        
                         for (let i = 0; i < extraMedia.length; i++) {
                             const media = extraMedia[i];
                             const mediaMsg = {
@@ -1804,7 +1807,7 @@
                             messages.push(mediaMsg);
                             updateChatLastMessage(currentChatId, mediaMsg);
                         }
-
+                        
                         input.value = '';
                         input.style.height = 'auto';
                         chatMediaFiles = [];
@@ -1815,7 +1818,7 @@
                         btn.disabled = false;
                         return;
                     }
-
+                    
                     const uploadedMedia = [];
                     for (let i = 0; i < mediaFiles.length; i++) {
                         const media = mediaFiles[i];
@@ -1837,20 +1840,20 @@
                             fileSize: typeof media.fileSize === 'number' ? media.fileSize : null
                         });
                     }
-
+                    
                     if (uploadedMedia.length > 0) {
                         const firstMedia = uploadedMedia[0];
-                        const safeDbMediaType = (firstMedia.type === 'image' || firstMedia.type === 'video' || firstMedia.type === 'audio')
-                            ? firstMedia.type
-                            : 'file';
-                        const encodedContent = content
-                            ? (safeDbMediaType === 'file' && firstMedia.fileName
-                                ? encodeFileCaption(firstMedia.fileName, content, firstMedia.fileSize)
-                                : content)
-                            : (safeDbMediaType === 'file' && firstMedia.fileName
-                                ? encodeFileCaption(firstMedia.fileName, '', firstMedia.fileSize)
-                                : null);
-
+                        const safeDbMediaType = (firstMedia.type === 'image' || firstMedia.type === 'video' || firstMedia.type === 'audio') ?
+                            firstMedia.type :
+                            'file';
+                        const encodedContent = content ?
+                            (safeDbMediaType === 'file' && firstMedia.fileName ?
+                                encodeFileCaption(firstMedia.fileName, content, firstMedia.fileSize) :
+                                content) :
+                            (safeDbMediaType === 'file' && firstMedia.fileName ?
+                                encodeFileCaption(firstMedia.fileName, '', firstMedia.fileSize) :
+                                null);
+                        
                         let firstInsert = await supabase.from('messages').insert({
                             chat_id: currentChatId,
                             sender_id: currentUser.id,
@@ -1860,7 +1863,7 @@
                             audio_duration: firstMedia.duration,
                             read_at: null
                         });
-
+                        
                         if (firstInsert.error && safeDbMediaType === 'file') {
                             firstInsert = await supabase.from('messages').insert({
                                 chat_id: currentChatId,
@@ -1872,18 +1875,18 @@
                                 read_at: null
                             });
                         }
-
+                        
                         if (firstInsert.error) throw firstInsert.error;
-
+                        
                         for (let j = 1; j < uploadedMedia.length; j++) {
                             const media2 = uploadedMedia[j];
-                            const safeDbMediaType2 = (media2.type === 'image' || media2.type === 'video' || media2.type === 'audio')
-                                ? media2.type
-                                : 'file';
-                            const encodedExtraContent = safeDbMediaType2 === 'file' && media2.fileName
-                                ? encodeFileCaption(media2.fileName, '', media2.fileSize)
-                                : null;
-
+                            const safeDbMediaType2 = (media2.type === 'image' || media2.type === 'video' || media2.type === 'audio') ?
+                                media2.type :
+                                'file';
+                            const encodedExtraContent = safeDbMediaType2 === 'file' && media2.fileName ?
+                                encodeFileCaption(media2.fileName, '', media2.fileSize) :
+                                null;
+                            
                             let insertResult2 = await supabase.from('messages').insert({
                                 chat_id: currentChatId,
                                 sender_id: currentUser.id,
@@ -1893,7 +1896,7 @@
                                 audio_duration: media2.duration,
                                 read_at: null
                             });
-
+                            
                             if (insertResult2.error && safeDbMediaType2 === 'file') {
                                 insertResult2 = await supabase.from('messages').insert({
                                     chat_id: currentChatId,
@@ -1905,7 +1908,7 @@
                                     read_at: null
                                 });
                             }
-
+                            
                             if (insertResult2.error) throw insertResult2.error;
                         }
                     } else if (content) {
@@ -1920,14 +1923,22 @@
                         });
                         if (insertResult.error) throw insertResult.error;
                     }
-
+                    
                     await supabase.from('chats').update({ last_message_at: new Date().toISOString() }).eq('id', currentChatId);
-
+                    
+                    // 🔔 DISPARA O PUSH DA MENSAGEM
+                    if (currentChatData && currentChatData.type !== 'group') {
+                        const outroMembro = currentChatData._members.find(m => m.user_id !== currentUser.id);
+                        if (outroMembro) {
+                            window.ZonneNotif.mensagem(outroMembro.user_id, currentProfile, content || 'Enviou um anexo', currentChatId);
+                        }
+                    }
+                    
                     input.value = '';
                     input.style.height = 'auto';
                     window.clearMediaPreviews();
                     cancelRecording();
-
+                    
                     setTimeout(async function() {
                         await loadMessages(currentChatId);
                         scrollToBottom();
