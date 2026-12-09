@@ -1,22 +1,16 @@
-/* ============================================================
-   ZONNE — SISTEMA DE NOTIFICAÇÕES PUSH
-   ============================================================ */
 (function () {
-    const VAPID_PUBLIC_KEY = 'BE8Nqw7kTP4Z44YhqxhPfQJ9JYaK1gdAMex8yF8zcfdp70RNE1Ydc7LUU3xy0ndeYhjbV11vb5Js3A1BLDNn6Uo';
+    // A NOVA CHAVE PÚBLICA:
+    const VAPID_PUBLIC_KEY = 'BEF4nIE1y2e0RXTUVgSqfBfFclCpjp0PPCeTmL2_oWh3347QBumyxGujmzQVzWgpL7XYWohHY9BHBmmATLLsW8U';
+    
     let swRegistration = null;
     let db = window.supabaseClient || window.supabase;
 
     async function init() {
-        if (!('serviceWorker' in navigator)) {
-            console.warn('[Push] Service Worker não suportado.');
-            return;
-        }
+        if (!('serviceWorker' in navigator)) return;
         try {
-            // Regista o ficheiro na raiz
             swRegistration = await navigator.serviceWorker.register('/sw.js');
-            console.log('[Push] Service Worker registado com sucesso!');
         } catch (e) {
-            console.error("[Push] Erro ao registar SW:", e);
+            console.error("Erro ao registar SW:", e);
         }
     }
 
@@ -27,13 +21,11 @@
             if (!db) throw new Error('Supabase não carregado.');
 
             if (localStorage.getItem('zonne_push') === 'true') {
-                // DESLIGAR
                 const sub = await swRegistration.pushManager.getSubscription();
                 if (sub) await sub.unsubscribe();
                 localStorage.setItem('zonne_push', 'false');
                 return false;
             } else {
-                // LIGAR
                 if (Notification.permission === 'denied') throw new Error('BLOQUEADO');
                 if (Notification.permission === 'default') {
                     const perm = await Notification.requestPermission();
@@ -55,21 +47,17 @@
                         p256dh: sub.toJSON().keys.p256dh,
                         auth: sub.toJSON().keys.auth
                     }, { onConflict: 'user_id, endpoint' });
-                    console.log('[Push] Subscrição guardada no banco.');
                 }
                 return true;
             }
         } catch (error) {
-            console.error("[Push] Erro no toggle:", error);
+            console.error("Erro no Toggle:", error);
             throw error;
         }
     }
 
-    // Função de envio (agora com verificação de erros)
     async function send({ target_user_id, title, body, image, video, avatar, url }) {
         if (!db) db = window.supabaseClient || window.supabase;
-        
-        console.log("[Push] A enviar pedido para o Supabase...");
         
         const { data, error } = await db.functions.invoke('send-push', {
             body: { target_user_id, title, body, image, video, avatar, url }
@@ -80,7 +68,7 @@
             throw error;
         }
         
-        console.log("[Push] Resposta do Supabase:", data);
+        console.log("[Push] Enviado com sucesso:", data);
         return data;
     }
 
@@ -93,7 +81,6 @@
         return arr;
     }
 
-    // Exporta as funções
     window.ZonnePush = { toggle, send };
     
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
