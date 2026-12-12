@@ -1,0 +1,160 @@
+        :root {
+            --bg-main: #f4f8ff;
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --border-subtle: rgba(191, 219, 254, 0.7);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #2563eb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Cartões e vidro suave em azul e branco */
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.08);
+        }
+
+        .glass-header {
+            background: var(--bg-glass);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        /* Gerenciador de Telas com Transições Suaves */
+        .screens-viewport {
+            position: relative;
+            width: 100%;
+            min-height: calc(100vh - 140px);
+        }
+
+        .screen-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px) scale(0.99);
+        }
+
+        .screen-view.active {
+            display: block;
+            animation: screenEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes screenEnter {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Inputs Modernos */
+        .modern-input {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            color: #0f172a;
+            transition: all 0.25s ease;
+        }
+
+        .modern-input:focus {
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        /* Seletor de Cores */
+        .color-swatch {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .color-swatch:hover:not(:disabled) {
+            transform: scale(1.15);
+        }
+        .color-swatch.active {
+            transform: scale(1.12);
+            box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #2563eb;
+        }
+        .color-swatch:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Abas de Edição de Perfil */
+        .profile-tab-btn.active {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.35);
+        }
+
+        .profile-tab-panel {
+            display: none;
+        }
+        .profile-tab-panel.active {
+            display: block;
+            animation: screenEnter 0.25s ease forwards;
+        }
+
+        /* Menu suspenso do botão + na foto */
+        .photo-menu-popover {
+            display: none;
+        }
+        .photo-menu-popover.open {
+            display: block;
+            animation: screenEnter 0.2s ease forwards;
+        }
+
+        /* Steps de Exclusão */
+        .delete-step {
+            display: none;
+        }
+        .delete-step.active {
+            display: block;
+            animation: screenEnter 0.3s ease forwards;
+        }
+
+        /* Selo de conta verificada */
+        .verified-badge {
+            display: inline-flex;
+            width: 17px;
+            height: 17px;
+            flex: 0 0 17px;
+            align-items: center;
+            justify-content: center;
+            color: var(--verified-color, #2563eb);
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+        .verified-badge svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .profile-summary-name {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            gap: 2px;
+        }
+        .profile-summary-name .profile-name-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* SweetAlert2 */
+        .swal2-popup {
+            border-radius: 24px !important;
+            font-family: 'Inter', sans-serif !important;
+        }
